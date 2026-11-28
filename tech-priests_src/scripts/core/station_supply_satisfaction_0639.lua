@@ -145,16 +145,17 @@ local function station_owned_sources(pair)
   return out
 end
 
-local function available_count(pair, item)
+local function available_count(pair, item, sources)
   if not (valid_pair(pair) and item_exists(item)) then return 0 end
+  sources=sources or station_owned_sources(pair)
   local total = 0
-  for _, src in ipairs(station_owned_sources(pair)) do total = total + safe_count(src.inv, item) end
+  for _, src in ipairs(sources) do total = total + safe_count(src.inv, item) end
   if total > 0 then return total end
   -- Any magazine satisfies the generic survival-ammo icon/request.
   if item == "firearm-magazine" then
     for alt in pairs(AMMO_EQUIVALENTS) do
       if alt ~= item and item_exists(alt) then
-        for _, src in ipairs(station_owned_sources(pair)) do total = total + safe_count(src.inv, alt) end
+        for _, src in ipairs(sources) do total = total + safe_count(src.inv, alt) end
       end
     end
     if type(rawget(_G, "tech_priests_0293_proxy_has_ammo")) == "function" then
@@ -340,11 +341,20 @@ function M.service_pair(pair, reason)
   if not valid_pair(pair) then return false end
   local changed = false
   local mode = lower(pair.mode)
-  if available_count(pair, "firearm-magazine") >= 1 and (mode:find("no%-ammo", 1, false) or mode:find("missing%-ammo", 1, false) or no_ammo_task(pair.active_task) or no_ammo_task(pair.active_task_0285)) then
+  local sources
+  local function count(item)
+    -- Membership is shared only within this invocation; quantities stay live,
+    -- including after the real proxy-ammo load changes a native inventory.
+    sources=sources or station_owned_sources(pair)
+    return available_count(pair,item,sources)
+  end
+  if (mode:find("no%-ammo",1,false) or mode:find("missing%-ammo",1,false)
+      or no_ammo_task(pair.active_task) or no_ammo_task(pair.active_task_0285))
+      and count("firearm-magazine")>=1 then
     if acknowledge_ammunition(pair, reason or "periodic-ammo-reconcile-0648") then changed = true end
   end
   for item in pairs(requested_items(pair)) do
-    local have = available_count(pair, item)
+    local have = count(item)
     if have >= 1 then
       if clear_request_state(pair, item, reason or "station-supply-present-0639") then
         changed = true
@@ -360,34 +370,46 @@ end
 local function event_pair(event)
   local entity = event and event.entity
   if entity and entity.valid and entity.unit_number then
-    local pairs = pair_map()
-    if pairs[entity.unit_number] then return pairs[entity.unit_number] end
+    local pair=pair_map()[entity.unit_number]
+    if pair and pair.station==entity then return pair end
   end
   local player = event and event.player_index and game and game.get_player(event.player_index) or nil
   local opened = player and player.opened or nil
-  if opened and opened.valid and opened.unit_number then return pair_map()[opened.unit_number] end
+  if opened and opened.valid and opened.object_name=="LuaEntity" and opened.unit_number then
+    local pair=pair_map()[opened.unit_number]
+    if pair and pair.station==opened then return pair end
+  end
   return nil
 end
 
 local function on_inventory_interaction(event)
   local pair = event_pair(event)
-  if pair then M.service_pair(pair, "inventory-interaction-0648") else M.service_all("inventory-interaction-0648") end
+  if pair then M.service_pair(pair, "inventory-interaction-0648") end
 end
 
-function M.service_all(reason)
-  local r = root()
-  if r.enabled == false then return 0, 0, 0 end
-  local n, changed, failed = 0, 0, 0
-  for _, pair in pairs(pair_map()) do
-    if n >= M.max_pairs_per_pulse then break end
-    if valid_pair(pair) then
-      n = n + 1
-      local ok, did = pcall(M.service_pair, pair, reason or "pulse")
-      if ok and did then changed = changed + 1 elseif not ok then failed = failed + 1 end
+function M.service_all(reason,offered_budget)
+  local r=root()
+  if r.enabled==false then return 0,0,0 end
+  local roster=pair_map()
+  local n,changed,failed=0,0,0
+  local limit=math.max(0,math.min(M.max_pairs_per_pulse,math.floor(tonumber(offered_budget)or M.max_pairs_per_pulse)))
+  local first
+  while n<limit do
+    local cursor=r.service_cursor_1515
+    if cursor~=nil and roster[cursor]==nil then cursor=nil end
+    local key,pair=next(roster,cursor)
+    if key==nil then key,pair=next(roster)end
+    if key==nil or key==first then break end
+    first=first or key
+    r.service_cursor_1515=key;n=n+1
+    if valid_pair(pair)then
+      local ok,did=pcall(M.service_pair,pair,reason or "pulse")
+      if ok and did then changed=changed+1 elseif not ok then failed=failed+1 end
     end
   end
-  r.last_service_tick = now()
-  return changed, n, failed
+  r.last_service_tick=now()
+  r.stats.inspected_pairs_1515=(r.stats.inspected_pairs_1515 or 0)+n
+  return changed,n,failed
 end
 
 
@@ -406,8 +428,8 @@ function M.install()
     priority = 75,
     budget = M.max_pairs_per_pulse,
     dynamic_budget = false,
-    fn = function()
-      local acted, processed, failed = M.service_all("broker")
+    fn = function(_,offered)
+      local acted, processed, failed = M.service_all("broker",offered)
       return { processed = processed, acted = acted, blocked = 0, failed = failed, exhausted = processed >= M.max_pairs_per_pulse }
     end,
     note = "clear stale satisfied ammo/repair/supply writ states",

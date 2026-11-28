@@ -188,3 +188,18 @@ These names are taken from the current source; local helpers and call sites are 
 ## Update and evidence rule
 
 Change the relevant diagram and ownership/exit description with the source change. Regenerate the source inventory with `python tools/audit_ups_hotspots_0743.py --write-behavior-maps`, explicitly acknowledge the reviewed curated maps with `--acknowledge-behavior-map-review`, then run `--check-behavior-maps` through the same tool. Generation alone does not bless a changed manual diagram. Follow the [performance validation protocol](UPS_VALIDATION_RUNBOOK_0742.md) for exact source, save, engine version, population, profiling settings, sample window and artifacts. A clean map check proves freshness only.
+
+## 1515 avoid synchronous diagnostic and repeated supply work
+
+The 0247 station-registration wrapper now reports identity and pairing without
+either of its previous full neighborhood scans; explicit include_nearby=true
+retains the diagnostic helper. Existing create_pair and error paths are
+unchanged. 0639 supply satisfaction checks demand before reading stock and
+borrows one deduplicated live inventory-source view per invocation, including
+ammo aliases. Quantities remain live after actual proxy loading. The existing
+37-tick broker service now consumes its offered budget over a saved roster
+cursor, counting invalid entries too. GUI-close/fast-transfer callbacks
+only reconcile the actual station; an unrelated GUI or LuaItemStack no longer
+triggers roster-wide supply reconciliation. This does not retire the separate
+0634 area invalidation traversal; ordinary placement performance still
+requires matched native profiling.

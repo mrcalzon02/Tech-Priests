@@ -262,7 +262,7 @@ function tech_priests_0247_count_nearby_machine_categories(station)
   return counts
 end
 
-function tech_priests_0247_report_station_registration(station, context)
+function tech_priests_0247_report_station_registration(station, context, include_nearby)
   if not (station and station.valid) then
     tech_priests_0247_diag((context or "station") .. ": invalid station reference")
     return
@@ -271,20 +271,20 @@ function tech_priests_0247_report_station_registration(station, context)
   local cfg = get_station_config and get_station_config(station) or nil
   local priest_name = cfg and get_priest_name_for_force and get_priest_name_for_force(cfg, station.force) or "nil"
   local pair = storage.tech_priests and storage.tech_priests.pairs_by_station and storage.tech_priests.pairs_by_station[station.unit_number] or nil
-  local c = tech_priests_0247_count_nearby_machine_categories(station)
+  -- Registration evidence is identity-only by default. Neighborhood
+  -- surveying is a separate explicit diagnostic, never a placement side effect.
+  local detail=""
+  if include_nearby==true then
+    local c=tech_priests_0247_count_nearby_machine_categories(station)
+    detail=" nearby="..c.entities.." damaged="..c.damaged.." assemblers="..c.assemblers
+      .." furnaces="..c.furnaces.." miners="..c.miners.." turrets="..c.turrets.." belts="..c.belts
+  end
   tech_priests_0247_diag((context or "station") ..
     " name=" .. tostring(station.name) ..
     " unit=" .. tostring(station.unit_number) ..
     " tier=" .. tostring(cfg and cfg.tier or "nil") ..
     " priest_proto=" .. tostring(priest_name) ..
-    " pair=" .. tostring(pair ~= nil) ..
-    " nearby=" .. tostring(c.entities) ..
-    " damaged=" .. tostring(c.damaged) ..
-    " assemblers=" .. tostring(c.assemblers) ..
-    " furnaces=" .. tostring(c.furnaces) ..
-    " miners=" .. tostring(c.miners) ..
-    " turrets=" .. tostring(c.turrets) ..
-    " belts=" .. tostring(c.belts))
+    " pair=" .. tostring(pair ~= nil) .. detail)
 end
 
 tech_priests_original_create_pair_0247 = create_pair

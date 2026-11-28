@@ -253,3 +253,8 @@ To accept a performance repair, retain matched source/save/settings, engine vers
 ## Update and evidence rule
 
 Change the relevant diagram and ownership/exit description with the source change. Regenerate the source inventory with `python tools/audit_ups_hotspots_0743.py --write-behavior-maps`, explicitly acknowledge the reviewed curated maps with `--acknowledge-behavior-map-review`, then run `--check-behavior-maps` through the same tool. Generation alone does not bless a changed manual diagram. Follow the [performance validation protocol](UPS_VALIDATION_RUNBOOK_0742.md) for exact source, save, engine version, population, profiling settings, sample window and artifacts. A clean map check proves freshness only.
+
+1515: 0247 station registration reports identity without before/after area
+queries; 0639 retains its existing owner and reconciliation rules but reads
+one live source-membership view per demanded invocation and visits the saved
+roster fairly. Inventory/GUI callbacks no longer service unrelated stations.
