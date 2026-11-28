@@ -1,9 +1,9 @@
 {
   "maps": [
     {
-      "covered_source_files": 391,
+      "covered_source_files": 392,
       "path": "docs/BEHAVIOR_FUNCTION_MAP_0659.md",
-      "reviewed_source_digest": "3b072a9027837265f35b560386f1203eba1c8d0650b51773b8b0637ab43c7122",
+      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
       "sha256": "aef4cbac52bf076679f909312d14bdc2ab07752922bc2148615a5c9fd40bf439",
       "source_patterns": [
         "control.lua",
@@ -14,7 +14,7 @@
     {
       "covered_source_files": 19,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0661.md",
-      "reviewed_source_digest": "120bd015ed4125478386bd9940158fdd463a184ce7ee95388437812769ac9980",
+      "reviewed_source_digest": "7a7bd82d2a42a47810be7207f571a031d52f43994256746b380553c1c20a8d1b",
       "sha256": "9941b5dd928092bc16f18c105733a7b062b3d478e4593d01219e620cc06d5a39",
       "source_patterns": [
         "scripts/core/planning_constraints_0646.lua",
@@ -41,7 +41,7 @@
     {
       "covered_source_files": 6,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0662_DIRECT_MOVEMENT.md",
-      "reviewed_source_digest": "081f630c5a925625a404e6c52bb265c52278c91a2331e04ac470bf11c09098d0",
+      "reviewed_source_digest": "72b0778662b0f5f71ad54db483aedccacc229fb61827f557bc5dd1e6d7108606",
       "sha256": "a0e5e16f723f6bf493b74e4422a9812583ed2f715e6fce7a6cb88d7af3f1856a",
       "source_patterns": [
         "scripts/core/direct_acquisition_physical_guard_0649.lua",
@@ -55,7 +55,7 @@
     {
       "covered_source_files": 4,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0663_DIRECT_EXECUTOR.md",
-      "reviewed_source_digest": "912402e2ddb27d42e0a6dd475f2efa7beb7c2013fab50d756ba339bc3dc4031a",
+      "reviewed_source_digest": "c5ac73ea5ae23dbcdb5349f4cd4be6185a259eee8ceaaa1bccc1158b720a9a91",
       "sha256": "1e446fd6c64e724d63483b2eab8a11ed47aff704fbe4a51e7627815d03a9c330",
       "source_patterns": [
         "scripts/core/direct_acquisition_executor_0513.lua",
@@ -67,8 +67,8 @@
     {
       "covered_source_files": 4,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0664_MOVEMENT_CONTROLLER.md",
-      "reviewed_source_digest": "59c3ea12c3bcc9fc8d4fbdcae7eb26ba2aa5558ecd279236bdfe424822e1ba2c",
-      "sha256": "70827f444164e2526a465801cbd086ecdebfb07dd7ad80c4d24ae9d57f1d62c1",
+      "reviewed_source_digest": "05bcdea6d4dff00d48b43b50b5f3df7a991675059ca86456adf0525a22282645",
+      "sha256": "eeebea274fbb9938423cb13d753a17647e4019bfa8d2a0b20a9260eaef36eedd",
       "source_patterns": [
         "scripts/core/movement_controller.lua",
         "scripts/core/authority_corridor_pathing_0574.lua",
@@ -117,7 +117,7 @@
     {
       "covered_source_files": 5,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0667_SINGLE_DISPATCHER.md",
-      "reviewed_source_digest": "750e80e496012894cb9cb9e75752ebc41ad26b6fc129544aa47afcd2f66c7dc2",
+      "reviewed_source_digest": "6c0e6b1469ee1683d290c731bac6ad6cb116683d9722ce723cbf986c20bd3c68",
       "sha256": "e1684cd85570db95630a3e49f065a52d31823c1a0de40f2a578f9874930b6d0d",
       "source_patterns": [
         "scripts/core/single_dispatcher_0510.lua",
@@ -216,9 +216,9 @@
       ]
     },
     {
-      "covered_source_files": 391,
+      "covered_source_files": 392,
       "path": "docs/BEHAVIOR_MERMAID_MAP_0660.md",
-      "reviewed_source_digest": "3b072a9027837265f35b560386f1203eba1c8d0650b51773b8b0637ab43c7122",
+      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
       "sha256": "d2b71e961df741a2ccbc2d39de42841543a7e7cde99f9ee500bb4f23a01a62bf",
       "source_patterns": [
         "control.lua",
@@ -227,10 +227,10 @@
       ]
     },
     {
-      "covered_source_files": 391,
+      "covered_source_files": 392,
       "path": "docs/RECOVERY_AUTHORITY_MAP_CURRENT.md",
-      "reviewed_source_digest": "3b072a9027837265f35b560386f1203eba1c8d0650b51773b8b0637ab43c7122",
-      "sha256": "f9f0fe99d5a0e6a0e06814768a625469617cf4fb06ccf56fc378af4e65773e51",
+      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
+      "sha256": "87c3a8102c1c345bd1fd7aa3e75d07cd9d7d2093d9820d7dd970dff421b0b9fc",
       "source_patterns": [
         "control.lua",
         "scripts/**/*.lua",
@@ -240,7 +240,7 @@
   ],
   "review_meaning": "Explicit source/diagram review acknowledgment; no semantic or runtime proof.",
   "schema": "tech-priests-behavior-map-review-v1",
-  "source_digest": "3b072a9027837265f35b560386f1203eba1c8d0650b51773b8b0637ab43c7122",
+  "source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",
