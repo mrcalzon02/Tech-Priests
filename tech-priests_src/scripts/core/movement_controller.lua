@@ -11,6 +11,7 @@
 --     for normal ground Tech-Priest character movement.
 
 local M = {}
+local IntentTrace1512=require("scripts.core.movement_intent_trace_1512")
 
 local TaskTransitionGovernor = nil
 pcall(function() TaskTransitionGovernor = require("scripts.core.task_transition_governor") end)
@@ -538,7 +539,7 @@ local function proxy_prime_allowed(pair, target)
   return true
 end
 
-local function direct_stop(priest)
+local function direct_stop_impl(priest)
   if not (priest and priest.valid and defines and defines.command) then return false end
   if priest.type=="character" then
     return pcall(function() priest.walking_state={walking=false} end)
@@ -557,7 +558,16 @@ local function direct_stop(priest)
   return ok and accepted==true
 end
 
-local function direct_go_to(priest, pos, radius, distraction)
+local function direct_stop(priest)
+  if not IntentTrace1512.watching_priest(priest) then return direct_stop_impl(priest) end
+  local before=IntentTrace1512.native_snapshot(priest)
+  local ok=direct_stop_impl(priest)
+  IntentTrace1512.native_order(priest,"native-stop",{type=defines.command.stop},ok,
+    IntentTrace1512.site(3),before)
+  return ok
+end
+
+local function direct_go_to_impl(priest, pos, radius, distraction)
   if not (priest and priest.valid and pos and defines and defines.command) then return false end
   if priest.type=="character" then
     -- The ORIGINAL character cannot accept a unit's set_command. Let the
@@ -651,6 +661,16 @@ local function direct_go_to(priest, pos, radius, distraction)
   return ok_any
 end
 
+local function direct_go_to(priest,pos,radius,distraction)
+  if not IntentTrace1512.watching_priest(priest) then return direct_go_to_impl(priest,pos,radius,distraction) end
+  local before=IntentTrace1512.native_snapshot(priest)
+  local ok=direct_go_to_impl(priest,pos,radius,distraction)
+  IntentTrace1512.native_order(priest,"native-go-to",{type=defines.command.go_to_location,
+    destination={x=pos.x,y=pos.y},radius=radius,distraction=defines.distraction.none},
+    ok,IntentTrace1512.site(3),before)
+  return ok
+end
+
 local function current_work_position(pair)
   local task = pair and pair.emergency_craft or nil
   local cur = task and task.current or nil
@@ -729,7 +749,7 @@ local function machine_phase_handoff(pair, current, owner, reason)
   return true
 end
 
-function M.request(pair, destination, reason, opts)
+local function request_impl(pair, destination, reason, opts, trace_offer)
   opts = opts or {}
   if not (pair and pair.priest and pair.priest.valid and destination) then return false end
   -- Only the exact physical 0837 courier may request its verified movement
@@ -805,6 +825,7 @@ function M.request(pair, destination, reason, opts)
   if not key then return false end
   local allowed, distance, maximum = M.position_allowed(pair, destination, reason, opts)
   if corridor_rejected then allowed = false end
+  if trace_offer then IntentTrace1512.planned(pair,trace_offer,destination,reason,opts,allowed,distance,maximum) end
   if not allowed then
     root.stats.destinations_rejected_0566 = (root.stats.destinations_rejected_0566 or 0) + 1
     -- An invalid *new* destination must not stop an unrelated active route.
@@ -1041,6 +1062,14 @@ function M.request(pair, destination, reason, opts)
   return true, req
 end
 
+function M.request(pair,destination,reason,opts)
+  if not IntentTrace1512.watching(pair) then return request_impl(pair,destination,reason,opts) end
+  local offer=IntentTrace1512.offer(pair,destination,reason,opts,IntentTrace1512.site(3))
+  local accepted,detail=request_impl(pair,destination,reason,opts,offer)
+  IntentTrace1512.result(pair,offer,accepted,detail)
+  return accepted,detail
+end
+
 local function arrival_padding(pair, req)
   if (pair.direct_acquisition_custody_0513
       and req.owner == "direct-acquisition-0513"
@@ -1170,6 +1199,7 @@ end
 
 function M.stop(pair, reason)
   if not (pair and pair.priest and pair.priest.valid) then return false end
+  if IntentTrace1512.watching(pair) then IntentTrace1512.stop_intent(pair,reason,IntentTrace1512.site(3)) end
   if is_space_pair(pair) then
     local backend = void_backend()
     if backend and type(backend.stop) == "function" then return backend.stop(pair, reason) end
@@ -2387,6 +2417,8 @@ function M.sample(event,budget)
         local allowed_sq=math.max(tonumber(M.snap_distance_sq) or .04,allowed_step*allowed_step)
         if dt<=90 and d2>math.max(36,allowed_sq) then
           local req=root.requests[active_key] or pair.movement_request_0418
+          if IntentTrace1512.watching(pair) then IntentTrace1512.note(pair,"governor-before-stop",
+            {from={x=prev.x,y=prev.y},to={x=pos.x,y=pos.y},dt=dt,distance=math.sqrt(d2)}) end
           local stopped=direct_stop(priest)
           root.stats.snaps=(root.stats.snaps or 0)+1
           root.stats.speed_violations=(root.stats.speed_violations or 0)+1
@@ -2467,7 +2499,7 @@ local function destination_from_entity_or_position(target)
 end
 
 
-function M.route_command(priest, command, owner, opts)
+local function route_command_impl(priest, command, owner, opts)
   opts = opts or {}
   local root = ensure_root()
   root.stats.route_command_attempts = (root.stats.route_command_attempts or 0) + 1
@@ -2520,6 +2552,14 @@ function M.route_command(priest, command, owner, opts)
   end)
   if not ok_any then pcall(function() if priest.set_command then priest.set_command(command); ok_any = true end end) end
   return ok_any
+end
+
+function M.route_command(priest,command,owner,opts)
+  if not IntentTrace1512.watching_priest(priest) then return route_command_impl(priest,command,owner,opts) end
+  local before=IntentTrace1512.native_snapshot(priest)
+  local accepted,detail=route_command_impl(priest,command,owner,opts)
+  IntentTrace1512.native_order(priest,"routed-command",command,accepted,IntentTrace1512.site(3),before,owner)
+  return accepted,detail
 end
 
 function M.patch_globals()
@@ -2658,6 +2698,31 @@ function M.commands()
   pcall(function() commands.remove_command("tp-movement-0418") end)
   pcall(function() commands.remove_command("tp-movement-0419") end)
   pcall(function() commands.remove_command("tp-movement-0429") end)
+  pcall(function() commands.remove_command("tp-movement-trace") end)
+  commands.add_command("tp-movement-trace",
+    "Bounded original-priest intent diagnostics: start [ticks] (selected), all [ticks], status, stop, dump.",function(event)
+    local player=event and event.player_index and game.get_player(event.player_index)
+    if player and not player.admin then player.print("Administrator required for trace.");return end
+    local action,ticks=tostring(event.parameter or "status"):match("^(%S+)%s*(%d*)")
+    local ok,result
+    if action=="start" or action=="all" then
+      local rows={}
+      if action=="start" then local p=selected_pair(player);if p and not is_space_pair(p) then rows[1]=p end
+      else
+        for _,p in pairs(pairs_by_station())do
+          if valid(p.station) and valid(p.priest) and not is_space_pair(p) then
+            rows[#rows+1]=p
+            if #rows>=IntentTrace1512.max_workers then break end
+          end
+        end
+      end
+      ok,result=IntentTrace1512.start(rows,tonumber(ticks))
+    elseif action=="stop" then IntentTrace1512.stop();ok,result=true,"recording stopped"
+    elseif action=="dump" then ok,result=IntentTrace1512.begin_export()
+    else ok,result=true,helpers.table_to_json(IntentTrace1512.summary()) end
+    local msg="[tp-movement-trace] "..tostring(ok).." "..tostring(result)
+    if player then player.print(msg) elseif game and game.print then game.print(msg) end
+  end)
   commands.add_command("tp-movement-0429", "Tech Priests 0.1.429 unified movement controller diagnostic for selected station/priest.", function(event)
     local player = event and event.player_index and game.get_player(event.player_index) or nil
     if not (player and player.valid) then return end
@@ -2755,6 +2820,14 @@ function M.install()
   local sample = broker.register_service({ name = "movement_controller_sample_0611", category = "movement", priority = 80, interval = M.snap_sample_ticks, budget = 32, fn = function(event, budget) return M.sample(event, budget) end, note = "sample only active movement requests" })
   local enforcement = broker.register_service({ name = "movement_controller_enforcement_0566", category = "movement", priority = 70, interval = M.enforcement_service_ticks, budget = M.enforcement_budget, fn = function(event, budget) return M.enforcement_service(event, budget) end, note = "canonical ground envelope, stale-request, and overleash enforcement" })
   if not (service and sample and enforcement) then return false end
+  -- Diagnostic observation only. Off by default; no roster walk when inactive.
+  local registry=rawget(_G,"TechPriestsRuntimeEventRegistry")
+  if not registry then pcall(function()registry=require("scripts.core.runtime_event_registry")end)end
+  if registry and defines and defines.events and defines.events.on_tick then
+    local registered=registry.on_event(defines.events.on_tick,IntentTrace1512.tick,nil,
+      {owner="movement_controller",route="opt-in-intent-trace-1512",category="diagnostic",priority=3000})
+    if not registered and log then log("[Tech-Priests] movement intent trace registration refused")end
+  end
   if log then log("[Tech-Priests recovery] canonical movement controller installed; ground envelope enforcement integrated and void backend delegated") end
   return true
 end

@@ -146,6 +146,39 @@ The fix leaves prototype speed and native physics, force planning and the
 existing broker cadence intact. External/native displacement causality must
 still be reproduced; do not infer it from a successful synthetic jump test.
 
+## 1512 opt-in movement intent trace
+
+```mermaid
+flowchart LR
+    Offer["Incoming owner / reason / requested goal"] --> Plan["Corridor and waypoint decision"]
+    Plan --> Result["Accepted or rejected; actual incumbent lease"]
+    Result --> Native["Engine command before/after submission"]
+    Native --> Sample["Per-tick targeted observation even without a lease"]
+    Sample --> Sign["Signed progress to unchanged intent and native goal"]
+    Sign --> Freeze["First sustained away / >1 tile per tick: freeze bounded prehistory"]
+    Freeze --> Export["Explicit dump: bounded JSONL export"]
+```
+
+The trace is off by default. Administrator command
+`/tp-movement-trace start [ticks]` observes the selected ground priest/station;
+`all [ticks]` selects at most 16 original ground identities. Default 3,600,
+maximum 18,000 simulation ticks. The diagnostic route observes the same original
+body even when it has no request. Incoming request, planned waypoint, actual
+arbitration result, explicit stops, routed commands and native command
+submissions have sequence/tick provenance. Runtime maximum and effective unit
+speed, native command, distraction, group, movement state, signed distance
+change, dot product, station distance and cargo flags are recorded. No path
+requests, inventory/surface queries, command mutations or new movement owner.
+Two first incidents (sustained movement away and >1 tile/tick) retain separate
+frozen 512-record histories and bounded 128-record aftermaths; recent history is
+bounded too. Normal detours may move away; these are observations, not faults by
+definition. `status` summarizes; `stop` stops recording; `dump` freezes recording
+and writes a JSONL header, bounded 24-record slices, and final marker under
+script-output/tech-priests/. Export state is save-safe. Do not use trace-enabled
+runs for uninstrumented performance acceptance. Native external commands are
+observed, but the initiating caller cannot always be identified by this mod.
+See [trace diagnostic procedure](OWNER_MOVEMENT_INTENT_TRACE_1512.md).
+
 ## Native ground speed and appearance
 
 The ground priest constructor now uses the native Engineer's `running_speed`
