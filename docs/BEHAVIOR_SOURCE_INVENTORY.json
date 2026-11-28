@@ -2,17 +2,17 @@
   "counts": {
     "broker_services": 56,
     "commands": 142,
-    "dependencies": 724,
+    "dependencies": 725,
     "event_routes": 316,
-    "functions": 11941,
+    "functions": 11942,
     "install_calls": 228,
-    "module_string_references": 1023,
+    "module_string_references": 1024,
     "module_tables": 56,
     "modules": 392,
-    "named_functions": 8759,
+    "named_functions": 8760,
     "potential_literal_reachable_modules": 314,
     "scans": 212,
-    "state_writers": 4583,
+    "state_writers": 4571,
     "storage_roots": 1903,
     "unresolved_loads": 9,
     "wrapper_candidates": 790
@@ -52190,7 +52190,16 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 697,
+          "line": 39,
+          "protected_call": false,
+          "target": "scripts.core.station_supply_satisfaction_0639",
+          "target_scope": "inventoried-runtime-module"
+        },
+        {
+          "callee": "require",
+          "execution": "conditional-or-unconditional; not evaluated",
+          "kind": "literal-require",
+          "line": 650,
           "protected_call": true,
           "target": "scripts.core.runtime_event_registry",
           "target_scope": "inventoried-runtime-module"
@@ -52203,7 +52212,7 @@
           "event": "on_nth_tick",
           "handler": "function ( ) return M . service_all ( ) end",
           "kind": "registry-or-helper",
-          "line": 699,
+          "line": 652,
           "options": {
             "category": {
               "expression": "\"inventory\"",
@@ -52238,427 +52247,427 @@
       "functions": [
         {
           "kind": "declaration",
-          "line": 40,
+          "line": 41,
           "local": true,
           "name": "now",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 41,
+          "line": 42,
           "local": true,
           "name": "valid",
           "parameters": "e"
         },
         {
           "kind": "declaration",
-          "line": 42,
+          "line": 43,
           "local": true,
           "name": "valid_pair",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 43,
+          "line": 44,
           "local": true,
           "name": "pair_map",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 44,
+          "line": 45,
           "local": true,
           "name": "safe",
           "parameters": "v"
         },
         {
           "kind": "anonymous",
-          "line": 44,
+          "line": 45,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 45,
+          "line": 46,
           "local": true,
           "name": "lower",
           "parameters": "v"
         },
         {
           "kind": "declaration",
-          "line": 48,
+          "line": 49,
           "local": true,
           "name": "ensure_root",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 64,
+          "line": 65,
           "local": true,
           "name": "stat",
           "parameters": "name , delta"
         },
         {
           "kind": "declaration",
-          "line": 69,
+          "line": 70,
           "local": true,
           "name": "record",
           "parameters": "action , pair , detail"
         },
         {
           "kind": "declaration",
-          "line": 81,
+          "line": 82,
           "local": true,
           "name": "pending_state",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 93,
+          "line": 94,
           "local": true,
           "name": "mark_pending_request",
           "parameters": "pair , item , action , reason , retry"
         },
         {
           "kind": "declaration",
-          "line": 125,
+          "line": 126,
           "local": true,
           "name": "pending_request_waiting",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 132,
+          "line": 133,
           "local": true,
           "name": "clear_pending_request",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 141,
+          "line": 142,
           "local": true,
           "name": "pending_count",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 149,
+          "line": 150,
           "local": true,
           "name": "item_exists",
           "parameters": "name"
         },
         {
           "kind": "declaration",
-          "line": 153,
+          "line": 154,
           "local": false,
           "name": "is_critical",
           "parameters": "item"
         },
         {
           "kind": "declaration",
-          "line": 158,
+          "line": 159,
           "local": true,
           "name": "item_from",
           "parameters": "v"
         },
         {
           "kind": "declaration",
-          "line": 172,
+          "line": 173,
           "local": true,
           "name": "request_item",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 184,
+          "line": 185,
           "local": true,
           "name": "safe_inv",
           "parameters": "entity , inv_id"
         },
         {
           "kind": "anonymous",
-          "line": 186,
+          "line": 187,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 191,
+          "line": 192,
           "local": true,
           "name": "add_inv",
           "parameters": "out , seen , inv , owner , label"
         },
         {
           "kind": "declaration",
-          "line": 198,
+          "line": 199,
           "local": true,
           "name": "station_inventories",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 205,
+          "line": 206,
           "local": true,
           "name": "priest_inventories",
           "parameters": "pair"
         },
         {
           "kind": "anonymous",
-          "line": 209,
+          "line": 210,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 219,
+          "line": 220,
           "local": true,
           "name": "entity_inventory",
           "parameters": "entity"
         },
         {
           "kind": "declaration",
-          "line": 224,
+          "line": 225,
           "local": true,
           "name": "nearby_station_containers",
           "parameters": "pair"
         },
         {
           "kind": "anonymous",
-          "line": 228,
+          "line": 229,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 242,
+          "line": 243,
           "local": true,
           "name": "inv_count",
           "parameters": "inv , item"
         },
         {
           "kind": "anonymous",
-          "line": 244,
+          "line": 245,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 248,
+          "line": 249,
           "local": true,
           "name": "inv_insert",
           "parameters": "inv , item , count"
         },
         {
           "kind": "anonymous",
-          "line": 250,
+          "line": 251,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 254,
+          "line": 255,
           "local": true,
           "name": "inv_remove",
           "parameters": "inv , item , count"
         },
         {
           "kind": "anonymous",
-          "line": 256,
+          "line": 257,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 260,
+          "line": 261,
           "local": true,
           "name": "station_count",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 266,
+          "line": 267,
           "local": true,
           "name": "deposit_to_station",
           "parameters": "pair , item , count"
         },
         {
           "kind": "declaration",
-          "line": 280,
+          "line": 281,
           "local": true,
           "name": "clamp_table_request",
           "parameters": "t"
         },
         {
           "kind": "declaration",
-          "line": 296,
+          "line": 297,
           "local": true,
           "name": "clamp_pair",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 337,
+          "line": 332,
           "local": true,
           "name": "item_matches",
           "parameters": "v , item"
         },
         {
           "kind": "declaration",
-          "line": 343,
+          "line": 338,
           "local": true,
           "name": "clear_supply_state",
           "parameters": "pair , item , reason"
         },
         {
           "kind": "declaration",
-          "line": 404,
+          "line": 352,
           "local": true,
           "name": "compatible_pair",
           "parameters": "source , target"
         },
         {
           "kind": "declaration",
-          "line": 408,
+          "line": 356,
           "local": true,
           "name": "all_source_inventories",
           "parameters": "source_pair , include_station_floor"
         },
         {
           "kind": "declaration",
-          "line": 421,
+          "line": 369,
           "local": true,
           "name": "transfer_from_network",
           "parameters": "target_pair , item , count"
         },
         {
           "kind": "declaration",
-          "line": 458,
+          "line": 406,
           "local": true,
           "name": "satisfy_if_possible",
           "parameters": "pair , item , reason"
         },
         {
           "kind": "declaration",
-          "line": 468,
+          "line": 416,
           "local": true,
           "name": "passive_balance_due",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 476,
+          "line": 424,
           "local": false,
           "name": "M.service_pair",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 506,
+          "line": 454,
           "local": false,
           "name": "M.service_all",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 530,
+          "line": 478,
           "local": true,
           "name": "clamp_survival_list",
           "parameters": "list"
         },
         {
           "kind": "declaration",
-          "line": 538,
+          "line": 486,
           "local": false,
           "name": "M.install_wrappers",
           "parameters": ""
         },
         {
           "kind": "assigned-function",
-          "line": 546,
+          "line": 494,
           "local": false,
           "name": "_G.tech_priests_0266_required_survival_items",
           "parameters": "..."
         },
         {
           "kind": "assigned-function",
-          "line": 555,
+          "line": 503,
           "local": false,
           "name": "_G.tech_priests_emergency_operation_acquire_item_0185",
           "parameters": "pair , item_name , op , count , depth"
         },
         {
           "kind": "assigned-function",
-          "line": 577,
+          "line": 525,
           "local": false,
           "name": "_G.build_supply_request",
           "parameters": "pair , kind , target"
         },
         {
           "kind": "assigned-function",
-          "line": 587,
+          "line": 535,
           "local": false,
           "name": "_G.issue_station_logistic_request",
           "parameters": "pair , request"
         },
         {
           "kind": "assigned-function",
-          "line": 602,
+          "line": 550,
           "local": false,
           "name": "_G.maybe_start_supply_scavenge",
           "parameters": "pair , kind , target"
         },
         {
           "kind": "assigned-function",
-          "line": 618,
+          "line": 566,
           "local": false,
           "name": "_G.tech_priests_0285_assign_task",
           "parameters": "pair , task , reason"
         },
         {
           "kind": "declaration",
-          "line": 631,
+          "line": 584,
           "local": false,
           "name": "M.wrap_diagnostics",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 633,
+          "line": 586,
           "local": true,
           "name": "add",
           "parameters": "name"
         },
         {
           "kind": "assigned-function",
-          "line": 647,
+          "line": 600,
           "local": false,
           "name": "diag.pair_dump_lines",
           "parameters": "..."
         },
         {
           "kind": "declaration",
-          "line": 681,
+          "line": 634,
           "local": false,
           "name": "M.report_lines",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 694,
+          "line": 647,
           "local": false,
           "name": "M.install",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 699,
+          "line": 652,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
@@ -52667,17 +52676,22 @@
       "install_calls": [
         {
           "callee": "M.install_wrappers",
-          "line": 703,
+          "line": 656,
           "literal_alias_candidates": [],
           "protected_call": false,
           "resolution": "dynamic-or-global-unresolved"
         }
       ],
-      "lines": 713,
+      "lines": 666,
       "module": "scripts.core.emergency_supply_reserve_0497",
       "module_string_references": [
         {
-          "line": 697,
+          "line": 39,
+          "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
+          "target": "scripts.core.station_supply_satisfaction_0639"
+        },
+        {
+          "line": 650,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_event_registry"
         }
@@ -52691,219 +52705,158 @@
             "{ position = pair . station . position , radius = M . scan_radius , force = pair . station . force , type = { \"container\" , \"logistic-container\" } , }"
           ],
           "callee": "pair.station.surface.find_entities_filtered",
-          "line": 229,
+          "line": 230,
           "protected_call": false,
           "runtime_cost": "unmeasured",
           "static_risk_hint": "unbounded-filtered"
         }
       ],
-      "sha256": "3c1801608e5c1dfd0b17ffe7874ab38309fee2ca534429dfa2d7acc5e3057e29",
+      "sha256": "08f1d63a10258cf4c5f087e04cd9e12970fa79832e194fe7ba8527f43064ea7a",
       "state_writers": [
         {
           "kind": "state-assignment",
-          "line": 49,
+          "line": 50,
           "target": "storage.tech_priests"
         },
         {
           "kind": "state-assignment",
-          "line": 50,
+          "line": 51,
           "target": "storage.tech_priests[M . storage_key]"
         },
         {
           "callee": "table.remove",
           "kind": "mutation-call-candidate",
-          "line": 77,
+          "line": 78,
           "protected_call": false
         },
         {
           "kind": "state-assignment",
-          "line": 87,
+          "line": 88,
           "target": "pair.emergency_supply_pending_0497"
         },
         {
           "kind": "state-assignment",
-          "line": 99,
+          "line": 100,
           "target": "pair.emergency_supply_pending_0497"
         },
         {
           "kind": "state-assignment",
-          "line": 135,
+          "line": 136,
           "target": "pair.emergency_supply_pending_0497"
         },
         {
           "callee": "inv.insert",
           "kind": "mutation-call-candidate",
-          "line": 250,
+          "line": 251,
           "protected_call": false
         },
         {
           "callee": "inv.remove",
           "kind": "mutation-call-candidate",
-          "line": 256,
+          "line": 257,
           "protected_call": false
         },
         {
           "kind": "state-assignment",
-          "line": 300,
+          "line": 301,
           "target": "pair.logistic_requested_count"
         },
         {
           "kind": "state-assignment",
           "line": 346,
-          "target": "pair.logistic_requested_count"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 346,
-          "target": "pair.logistic_requested_item"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 347,
-          "target": "pair.active_supply_request"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 348,
-          "target": "pair.supply_request"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 349,
-          "target": "pair.inventory_scan"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 350,
-          "target": "pair.scavenge"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 351,
-          "target": "pair.emergency_craft"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 352,
-          "target": "pair.direct_acquisition_task_0336"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 353,
-          "target": "pair.active_acquisition_0333"
-        },
-        {
-          "callee": "table.remove",
-          "kind": "mutation-call-candidate",
-          "line": 361,
-          "protected_call": false
-        },
-        {
-          "kind": "state-assignment",
-          "line": 366,
-          "target": "pair.active_order_0469"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 397,
           "target": "pair.last_emergency_supply_satisfied_0497"
         },
         {
           "kind": "state-assignment",
-          "line": 398,
-          "target": "pair.mode"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 472,
+          "line": 420,
           "target": "pair.emergency_reserve_next_passive_0497"
         },
         {
           "kind": "state-assignment",
-          "line": 545,
+          "line": 493,
           "target": "_G.TECH_PRIESTS_0497_PRE_REQUIRED_SURVIVAL"
         },
         {
           "kind": "state-assignment",
-          "line": 546,
+          "line": 494,
           "target": "_G.tech_priests_0266_required_survival_items"
         },
         {
           "kind": "state-assignment",
-          "line": 554,
+          "line": 502,
           "target": "_G.TECH_PRIESTS_0497_PRE_EMERGENCY_ACQUIRE"
         },
         {
           "kind": "state-assignment",
-          "line": 555,
+          "line": 503,
           "target": "_G.tech_priests_emergency_operation_acquire_item_0185"
         },
         {
           "kind": "state-assignment",
-          "line": 576,
+          "line": 524,
           "target": "_G.TECH_PRIESTS_0497_PRE_BUILD_SUPPLY_REQUEST"
         },
         {
           "kind": "state-assignment",
-          "line": 577,
+          "line": 525,
           "target": "_G.build_supply_request"
         },
         {
           "kind": "state-assignment",
-          "line": 586,
+          "line": 534,
           "target": "_G.TECH_PRIESTS_0497_PRE_ISSUE_LOGISTIC_REQUEST"
         },
         {
           "kind": "state-assignment",
-          "line": 587,
+          "line": 535,
           "target": "_G.issue_station_logistic_request"
         },
         {
           "kind": "state-assignment",
-          "line": 601,
+          "line": 549,
           "target": "_G.TECH_PRIESTS_0497_PRE_MAYBE_SUPPLY_SCAVENGE"
         },
         {
           "kind": "state-assignment",
-          "line": 602,
+          "line": 550,
           "target": "_G.maybe_start_supply_scavenge"
         },
         {
           "kind": "state-assignment",
-          "line": 617,
+          "line": 565,
           "target": "_G.TECH_PRIESTS_0497_PRE_ASSIGN_TASK"
         },
         {
           "kind": "state-assignment",
-          "line": 618,
+          "line": 566,
           "target": "_G.tech_priests_0285_assign_task"
         },
         {
           "kind": "state-assignment",
-          "line": 705,
+          "line": 658,
           "target": "_G.TECH_PRIESTS_EMERGENCY_RESERVE_0497"
         }
       ],
       "storage_roots": [
         {
           "expression": "storage.tech_priests",
-          "line": 43
+          "line": 44
         },
         {
           "expression": "storage.tech_priests.pairs_by_station",
-          "line": 43
+          "line": 44
         },
         {
           "expression": "storage.tech_priests",
-          "line": 49
-        },
-        {
-          "expression": "storage.tech_priests[M . storage_key]",
           "line": 50
         },
         {
           "expression": "storage.tech_priests[M . storage_key]",
-          "line": 56
+          "line": 51
+        },
+        {
+          "expression": "storage.tech_priests[M . storage_key]",
+          "line": 57
         }
       ],
       "unresolved_loads": [],
@@ -52912,77 +52865,77 @@
           "kind": "saved-function-or-value-candidate",
           "line": 38,
           "target": "previous",
-          "value": "{ } local function"
+          "value": "{ } local Supply"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 544,
+          "line": 492,
           "target": "previous.required_survival",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 546,
+          "line": 494,
           "target": "_G.tech_priests_0266_required_survival_items"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 553,
+          "line": 501,
           "target": "previous.emergency_acquire",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 555,
+          "line": 503,
           "target": "_G.tech_priests_emergency_operation_acquire_item_0185"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 575,
+          "line": 523,
           "target": "previous.build_supply_request",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 577,
+          "line": 525,
           "target": "_G.build_supply_request"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 585,
+          "line": 533,
           "target": "previous.issue_station_logistic_request",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 587,
+          "line": 535,
           "target": "_G.issue_station_logistic_request"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 600,
+          "line": 548,
           "target": "previous.maybe_supply_scavenge",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 602,
+          "line": 550,
           "target": "_G.maybe_start_supply_scavenge"
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 616,
+          "line": 564,
           "target": "previous.assign_task",
           "value": "rawget ( _G ,"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 618,
+          "line": 566,
           "target": "_G.tech_priests_0285_assign_task"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 647,
+          "line": 600,
           "target": "diag.pair_dump_lines"
         }
       ]
@@ -106664,7 +106617,7 @@
             }
           },
           "installation": "source-call-site-only",
-          "line": 447,
+          "line": 457,
           "protected_call": true,
           "specification": "literal-table"
         }
@@ -106675,7 +106628,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 442,
+          "line": 452,
           "protected_call": true,
           "target": "scripts.core.runtime_tick_broker",
           "target_scope": "inventoried-runtime-module"
@@ -106684,7 +106637,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 444,
+          "line": 454,
           "protected_call": true,
           "target": "scripts.core.runtime_event_registry",
           "target_scope": "inventoried-runtime-module"
@@ -106697,7 +106650,7 @@
           "event": "on_event",
           "handler": "on_inventory_interaction",
           "kind": "registry-or-helper",
-          "line": 468,
+          "line": 478,
           "options": {
             "category": {
               "expression": "\"inventory\"",
@@ -106908,128 +106861,135 @@
         },
         {
           "kind": "declaration",
-          "line": 225,
+          "line": 226,
           "local": true,
           "name": "physical_custody",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 231,
+          "line": 232,
           "local": true,
           "name": "requested_items",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 233,
+          "line": 234,
           "local": true,
           "name": "add",
           "parameters": "item"
         },
         {
           "kind": "declaration",
-          "line": 265,
+          "line": 266,
           "local": true,
           "name": "complete_order",
           "parameters": "q , order , item , reason"
         },
         {
           "kind": "declaration",
-          "line": 273,
+          "line": 274,
           "local": true,
           "name": "clear_op",
           "parameters": "op , item"
         },
         {
           "kind": "declaration",
-          "line": 293,
+          "line": 294,
           "local": true,
           "name": "clear_request_state",
           "parameters": "pair , item , reason , have"
         },
         {
           "kind": "declaration",
-          "line": 296,
+          "line": 297,
           "local": true,
           "name": "satisfied",
           "parameters": "v , extra_count"
         },
         {
           "kind": "declaration",
-          "line": 350,
+          "line": 352,
+          "local": false,
+          "name": "M.reconcile_item",
+          "parameters": "pair , item , reason"
+        },
+        {
+          "kind": "declaration",
+          "line": 360,
           "local": false,
           "name": "M.item_satisfied",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 356,
+          "line": 366,
           "local": false,
           "name": "M.ammunition_available",
           "parameters": "pair , reason"
         },
         {
           "kind": "declaration",
-          "line": 361,
+          "line": 371,
           "local": false,
           "name": "M.service_pair",
           "parameters": "pair , reason"
         },
         {
           "kind": "declaration",
-          "line": 368,
+          "line": 378,
           "local": true,
           "name": "count",
           "parameters": "item"
         },
         {
           "kind": "declaration",
-          "line": 393,
+          "line": 403,
           "local": true,
           "name": "event_pair",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 408,
+          "line": 418,
           "local": true,
           "name": "on_inventory_interaction",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 413,
+          "line": 423,
           "local": false,
           "name": "M.service_all",
           "parameters": "reason , offered_budget"
         },
         {
           "kind": "declaration",
-          "line": 439,
+          "line": 449,
           "local": false,
           "name": "M.install",
           "parameters": ""
         },
         {
           "kind": "assigned-function",
-          "line": 454,
+          "line": 464,
           "local": false,
           "name": "fn",
           "parameters": "_ , offered"
         }
       ],
       "install_calls": [],
-      "lines": 484,
+      "lines": 494,
       "module": "scripts.core.station_supply_satisfaction_0639",
       "module_string_references": [
         {
-          "line": 442,
+          "line": 452,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_tick_broker"
         },
         {
-          "line": 444,
+          "line": 454,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_event_registry"
         }
@@ -107038,7 +106998,7 @@
       "path": "scripts/core/station_supply_satisfaction_0639.lua",
       "reachability": "potential-literal-require-path",
       "scans": [],
-      "sha256": "94086e678e73c64c5f9561500b4c0171c48f1d75cf71af49277ac1b62fb3681d",
+      "sha256": "8b95714048379f50c7659a86c705a0f0be65345f0b9964d3ec9eb4f3cd7f78e4",
       "state_writers": [
         {
           "kind": "state-assignment",
@@ -107114,102 +107074,102 @@
         {
           "callee": "table.remove",
           "kind": "mutation-call-candidate",
-          "line": 269,
+          "line": 270,
           "protected_call": false
         },
         {
           "kind": "state-assignment",
-          "line": 301,
+          "line": 302,
           "target": "pair.logistic_requested_count"
         },
         {
           "kind": "state-assignment",
-          "line": 301,
+          "line": 302,
           "target": "pair.logistic_requested_item"
         },
         {
           "kind": "state-assignment",
-          "line": 302,
+          "line": 303,
           "target": "pair.requested_item"
         },
         {
           "kind": "state-assignment",
-          "line": 303,
+          "line": 304,
           "target": "pair.last_item"
         },
         {
           "kind": "state-assignment",
-          "line": 304,
+          "line": 305,
           "target": "pair.active_supply_request"
         },
         {
           "kind": "state-assignment",
-          "line": 305,
+          "line": 306,
           "target": "pair.supply_request"
         },
         {
           "kind": "state-assignment",
-          "line": 308,
+          "line": 309,
           "target": "pair.inventory_scan"
         },
         {
           "kind": "state-assignment",
-          "line": 309,
+          "line": 310,
           "target": "pair.scavenge"
         },
         {
           "kind": "state-assignment",
-          "line": 321,
+          "line": 322,
           "target": "pair.active_order_0469"
         },
         {
           "kind": "state-assignment",
-          "line": 343,
+          "line": 344,
           "target": "pair.last_supply_satisfied_0639"
         },
         {
           "kind": "state-assignment",
-          "line": 344,
+          "line": 345,
           "target": "pair.mode"
         },
         {
           "kind": "state-assignment",
-          "line": 396,
+          "line": 406,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 402,
+          "line": 412,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 409,
+          "line": 419,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 423,
+          "line": 433,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 424,
+          "line": 434,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 474,
+          "line": 484,
           "target": "_G.TechPriestsStationSupplySatisfaction0639"
         },
         {
           "kind": "state-assignment",
-          "line": 475,
+          "line": 485,
           "target": "_G.tech_priests_writ_item_satisfied_0639"
         },
         {
           "kind": "state-assignment",
-          "line": 476,
+          "line": 486,
           "target": "_G.tech_priests_station_ammunition_available_0648"
         }
       ],
@@ -157100,7 +157060,7 @@
     }
   ],
   "schema": "tech-priests-behavior-source-inventory-v1",
-  "source_digest": "bbdce3197078aeaebb9a94c8bcc1cc40f0a64a7775bae3790805f0317de713f5",
+  "source_digest": "33bee3478a66d51471b88f6eb7fece1fe15a86e2f8958bada3c651dd79a8decf",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",

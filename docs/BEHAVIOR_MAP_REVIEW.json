@@ -3,8 +3,8 @@
     {
       "covered_source_files": 392,
       "path": "docs/BEHAVIOR_FUNCTION_MAP_0659.md",
-      "reviewed_source_digest": "bbdce3197078aeaebb9a94c8bcc1cc40f0a64a7775bae3790805f0317de713f5",
-      "sha256": "aef4cbac52bf076679f909312d14bdc2ab07752922bc2148615a5c9fd40bf439",
+      "reviewed_source_digest": "33bee3478a66d51471b88f6eb7fece1fe15a86e2f8958bada3c651dd79a8decf",
+      "sha256": "72dc633a3d9cc34df24d148be6ca714261f278094eb59366dfdb233f60f2c66a",
       "source_patterns": [
         "control.lua",
         "scripts/**/*.lua",
@@ -218,8 +218,8 @@
     {
       "covered_source_files": 392,
       "path": "docs/BEHAVIOR_MERMAID_MAP_0660.md",
-      "reviewed_source_digest": "bbdce3197078aeaebb9a94c8bcc1cc40f0a64a7775bae3790805f0317de713f5",
-      "sha256": "4a07018bca37dd7676bca6d97079f067227e2b66ec80811a5f587880e5590f3a",
+      "reviewed_source_digest": "33bee3478a66d51471b88f6eb7fece1fe15a86e2f8958bada3c651dd79a8decf",
+      "sha256": "6594773f033f39877a2714c558797325bf36c7d32a74f2a067fb5a538cb2a4d8",
       "source_patterns": [
         "control.lua",
         "scripts/**/*.lua",
@@ -229,7 +229,7 @@
     {
       "covered_source_files": 392,
       "path": "docs/RECOVERY_AUTHORITY_MAP_CURRENT.md",
-      "reviewed_source_digest": "bbdce3197078aeaebb9a94c8bcc1cc40f0a64a7775bae3790805f0317de713f5",
+      "reviewed_source_digest": "33bee3478a66d51471b88f6eb7fece1fe15a86e2f8958bada3c651dd79a8decf",
       "sha256": "3fa5f087668b464624dc1dfc11ad888c19d8b2c38af59acd53802f6e577e5553",
       "source_patterns": [
         "control.lua",
@@ -240,7 +240,7 @@
   ],
   "review_meaning": "Explicit source/diagram review acknowledgment; no semantic or runtime proof.",
   "schema": "tech-priests-behavior-map-review-v1",
-  "source_digest": "bbdce3197078aeaebb9a94c8bcc1cc40f0a64a7775bae3790805f0317de713f5",
+  "source_digest": "33bee3478a66d51471b88f6eb7fece1fe15a86e2f8958bada3c651dd79a8decf",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",
