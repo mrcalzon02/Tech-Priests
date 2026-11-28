@@ -477,7 +477,7 @@ local function request_move(pair,src,item)
   if type(move)~="function" then return false end
   local called,accepted=pcall(move,pair,pos,"known-source-fetch-0527",{
     owner="logistics-fetch-0527",priority=M.fetch_priority,
-    ttl=M.fetch_ttl,radius=1.15,
+    ttl=M.fetch_ttl,radius=1.15,contact_target_1514=src.source,contact_reach_1514=math.sqrt(M.pickup_radius_sq),
     distraction=defines and defines.distraction and defines.distraction.none or nil})
   if not(called and accepted==true) then return false end
   -- 0418 may accept an already-owned same-destination request without
@@ -504,11 +504,19 @@ function M.service_pair(pair,reason)
   local r=M.root(); if r.enabled==false or not valid_pair(pair) then return false,"disabled-or-invalid" end
   if valid(pair.combat_target) then return false,"combat-has-priority" end
   local req=active_request(pair); local item=req and req.item or nil
-  if not item then return false,"no-item-intent" end
+  if not item then
+    local release=rawget(_G,"tech_priests_release_owned_movement_1514")
+    if release then release(pair,"logistics-fetch-0527","fetch-no-item-intent-1514") end
+    return false,"no-item-intent"
+  end
   local have_station=station_count(pair,item)
   local need_total=math.max(1,tonumber(req.count) or 1)
   local need_remaining=math.max(1,need_total-have_station)
-  if have_station>=need_total then return false,"already-in-station" end
+  if have_station>=need_total then
+    local release=rawget(_G,"tech_priests_release_owned_movement_1514")
+    if release then release(pair,"logistics-fetch-0527","fetch-already-satisfied-1514") end
+    return false,"already-in-station"
+  end
   -- An already admitted 0338 rail build owns the original Magos until its
   -- source, carried rail and destination are reconciled. The generic
   -- fetcher may not redirect its priest or debit unrelated storage mid-build.
@@ -552,6 +560,8 @@ function M.service_pair(pair,reason)
   pair.logistics_fetch_0527={phase="deposited",item=item,count=inserted,requested=need_total,remaining_after=math.max(0,need_total-station_count(pair,item)),source_name=src.source.name,source_unit=src.source.unit_number,source_kind=src.kind,inventory_id=src.inventory_id,tick=now()}
   pair.logistics_fetch_0526=pair.logistics_fetch_0527
   if inserted>0 then
+    local release=rawget(_G,"tech_priests_release_owned_movement_1514")
+    if release then release(pair,"logistics-fetch-0527","fetch-deposited-1514") end
     if req.source=="infrastructure-recipe-0647" then
       if normalize_item(pair.scavenge)==item then pair.scavenge=nil end
       if normalize_item(pair.inventory_scan)==item then pair.inventory_scan=nil end

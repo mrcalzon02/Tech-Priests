@@ -33,6 +33,7 @@ local function request_snapshot(r)
   goal=pos(r),final=pos(r.ground_route_final_destination),corridor_final=pos(r.corridor_final_destination),
   issued=scalar(r.issued_tick),updated=scalar(r.updated_tick),expires=scalar(r.expires_tick),
   command_tick=scalar(r.last_command_tick),lease=scalar(r.lease_until),radius=scalar(r.radius),
+  physical_goal=pos(r.physical_contact_1514 and r.physical_contact_1514.goal),
   chunked=r.ground_route_chunked==true,crossing=r.crossing_managed_1507==true}
 end
 local function command_snapshot(c)
@@ -270,7 +271,7 @@ local function sample_one(t,w)
    row.native_distance_change=distance(n.position,prior_goal)-distance(old.native.position,prior_goal)
   end
   row.goal_mismatch=req and req.goal and n.command and n.command.goal
-    and not same_pos(req.goal,n.command.goal) or false
+    and not same_pos(req.physical_goal or req.goal,n.command.goal) or false
   if old.native.speed~=nil and n.speed~=nil and old.native.speed~=n.speed then
    row.speed_change=n.speed-old.native.speed
    w.stats.speed_changes=(w.stats.speed_changes or 0)+1

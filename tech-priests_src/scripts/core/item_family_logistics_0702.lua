@@ -800,6 +800,7 @@ local function request_move(pair, target, reason)
       priority = M.move_priority,
       ttl = M.move_ttl,
       radius = 1.2,
+      contact_target_1514=target,contact_reach_1514=math.sqrt(M.pickup_reach_sq),
       distraction = defines and defines.distraction and defines.distraction.none or nil,
     }
   )
@@ -923,7 +924,12 @@ local function sync_custody(pair, task, reason)
   return false
 end
 
+local function release_own_move(pair,reason)
+  local release=rawget(_G,"tech_priests_release_owned_movement_1514")
+  if release then release(pair,"item-family-logistics-0702",reason) end
+end
 local function finish_task(pair, task, reason)
+  release_own_move(pair,"family-complete-1514")
   release_target(pair, task)
   clear_requests(pair, task)
   pair.item_family_custody_0702 = nil
@@ -937,6 +943,7 @@ local function finish_task(pair, task, reason)
 end
 
 local function abort_without_custody(pair, task, reason)
+  release_own_move(pair,"family-aborted-1514")
   release_target(pair, task)
   clear_requests(pair, task)
   task.phase = "aborted"

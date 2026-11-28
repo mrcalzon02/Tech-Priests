@@ -207,6 +207,36 @@ speed changes are retained by the opt-in 1512 trace. The native wander guard
 does not issue new commands for correctly advancing routes. Native proof of
 productive work and safe return is still required.
 
+## 1514 physical interaction contact
+
+0527 and 0702 keep the logical entity center for request/ownership and live
+inventory identity checks; an explicitly stationary target carries its existing
+1.6-tile transfer reach. 0566 ordinary home recovery, 0513 center returns and
+return_to_station use the original station's real standing envelope (2 tiles).
+At the final waypoint only, 0418 selects a collision-clear contact inside
+the actual reach minus native arrival tolerance. A shared 16-probe/tick limit,
+four checks per service visit, saved candidate cursor and 120-tick retry
+after exhaustion bound placement work. Native failure rotates the contact;
+no new path owner, entity moves, scan or fictitious completion. Arrival is
+checked against the logical center and original executor's reach, not the
+candidate alone. Rail/physical-courier/0528 explicit standoffs remain separate.
+Logical request and actual native command goal are distinguishable in 1512.
+Verified terminal 0527/0702 tasks release only their own movement lease.
+Ordinary logistics/acquisition cannot overwrite an active 0566 safety return
+outside the work envelope; verified special handoffs still use 0566.
+
+```mermaid
+flowchart LR
+ Intent["Logical entity + existing transfer reach"] --> Lease["0418 ownership"]
+ Lease --> Contact["Bounded contact cursor"]
+ Contact -->|clear| Native["Native go-to contact"]
+ Contact -->|all blocked| Retry["Explicit backoff"]
+ Native -->|wander / stall| Contact
+ Native --> Arrival["Actual original body in transfer range"]
+ Arrival --> Executor["Existing custody/transfer check"]
+ Executor --> Release["Release only completed owner"]
+```
+
 ## Native ground speed and appearance
 
 The ground priest constructor now uses the native Engineer's `running_speed`

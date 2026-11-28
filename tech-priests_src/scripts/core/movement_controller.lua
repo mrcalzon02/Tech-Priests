@@ -12,6 +12,7 @@
 
 local M = {}
 local IntentTrace1512=require("scripts.core.movement_intent_trace_1512")
+local Contact1514=require("scripts.core.interaction_contact_1514")
 
 local TaskTransitionGovernor = nil
 pcall(function() TaskTransitionGovernor = require("scripts.core.task_transition_governor") end)
@@ -855,6 +856,18 @@ local function request_impl(pair, destination, reason, opts, trace_offer)
   end
 
   local current = root.requests[key]
+  -- Ordinary acquisition may not steal an active safety return outside the
+  -- work envelope merely because its numeric request priority is larger.
+  -- Verified special custody/rail handoffs still use enforce_pair.
+  local claimant=tostring(opts.owner or reason or "")
+  if current and current.owner=="movement-controller-enforcement-0566"
+    and valid(pair.station) and pair.station.type=="container"
+    and (current.expires_tick or -1)>=now()
+    and (dist_sq(pair.priest.position,pair.station.position) or 0)>M.work_radius(pair)^2
+    and (claimant=="logistics-fetch-0527" or claimant=="item-family-logistics-0702"
+      or claimant=="direct-acquisition-0513") then
+    return false,"physical-home-return-in-progress-1514"
+  end
   -- 1112: Native five-station ore return oscillated under repeated same-goal
   -- 0837 submissions (retarget-held at ticks 44k-52k). Only an independently
   -- reauthorized, same-owner/same-phase/same-priority physical courier may
@@ -990,6 +1003,13 @@ local function request_impl(pair, destination, reason, opts, trace_offer)
       if owner == current_owner then
         current.reason = tostring(reason or current.reason or "movement")
         current.updated_tick = now()
+        if Contact1514.target_allowed(opts.contact_target_1514)
+          and current.contact_target_1514~=opts.contact_target_1514 then
+          current.contact_target_1514=opts.contact_target_1514
+          current.contact_reach_1514=opts.contact_reach_1514
+          current.physical_contact_1514=nil
+          current.last_command_tick=0
+        end
       end
       root.stats.request_collapsed = (root.stats.request_collapsed or 0) + 1; metric("path_requests_collapsed",1)
       note_active_request(root, key, pair)
@@ -1047,7 +1067,9 @@ local function request_impl(pair, destination, reason, opts, trace_offer)
     ground_route_chunked = opts.ground_route_chunked == true,
     ground_route_final_destination = opts.ground_route_final_destination,
     crossing_managed_1507 = opts.crossing_managed_1507 == true,
-    crossing_token_1507 = opts.crossing_token_1507
+    crossing_token_1507 = opts.crossing_token_1507,
+    contact_target_1514 = Contact1514.target_allowed(opts.contact_target_1514) and opts.contact_target_1514 or nil,
+    contact_reach_1514 = opts.contact_reach_1514
   }
   root.requests[key] = req
   if real_machine_phase_handoff then
@@ -1139,7 +1161,11 @@ function M.request_status(pair, owner)
   local radius = math.max(0.15, tonumber(req.radius) or M.default_radius)
   status.distance_sq = d2
   status.radius = radius
-  local reach = radius + arrival_padding(pair, req)
+  local target,physical_reach,contact_error=Contact1514.resolve(pair,req)
+  local reach = target and physical_reach or radius + arrival_padding(pair, req)
+  if contact_error then
+    status.status=contact_error;status.active=false;return status
+  end
   if pair.movement_stabilize_until_0418 and now()<pair.movement_stabilize_until_0418 then
     status.status="clamped"
     status.clamp="movement-stabilizing"
@@ -2217,6 +2243,7 @@ local function native_wander_recovery(pair,req)
   if IntentTrace1512.watching(pair)then IntentTrace1512.note(pair,"native-wander-during-lease",
     {issued_tick=req.last_command_tick,owner=req.owner,reason=req.reason})end
   if direct_stop(p)then
+    Contact1514.reject(req)
     req.last_command_tick=0;req.native_retry_tick_1513=now()+60
     req.last_progress_position={x=p.position.x,y=p.position.y};req.last_progress_tick=now()
     req.recovery_route_origin={x=p.position.x,y=p.position.y};req.recovery_last_position={x=p.position.x,y=p.position.y}
@@ -2263,8 +2290,15 @@ local function apply_request(pair, req)
   local radius = math.max(0.15, tonumber(req.radius) or M.default_radius)
   -- Service and read-only status must agree about physical arrival.
   -- Cargo transfers may not inherit the generic loiter allowance.
+  local target,physical_reach,contact_error=Contact1514.resolve(pair,req)
+  if contact_error then
+    if (req.last_command_tick or 0)>0 then direct_stop(priest);req.last_command_tick=0 end
+    pair.movement_controller_state_0418=contact_error
+    return false
+  end
   local loiter_pad = arrival_padding(pair, req)
-  if d2 <= (radius + loiter_pad) * (radius + loiter_pad) then
+  local reach=target and physical_reach or radius+loiter_pad
+  if d2 <= reach*reach then
     local final = req.ground_route_chunked and req.ground_route_final_destination
     local remaining_sq = final and dist_sq(priest.position, final) or 0
     if final and remaining_sq > (radius + loiter_pad) * (radius + loiter_pad) then
@@ -2298,7 +2332,9 @@ local function apply_request(pair, req)
       return false
     end
     pair.movement_controller_state_0418 = "loitering"
-    if direct_stop(priest) then req.last_command_tick=0 end
+    if (req.last_command_tick or 0)>0 or not target then
+      if direct_stop(priest) then req.last_command_tick=0 end
+    end
     return true
   end
 
@@ -2327,7 +2363,7 @@ local function apply_request(pair, req)
   if native_wander_recovery(pair,req)then return false end
   if (req.native_retry_tick_1513 or 0)>now()then return false end
   req.native_retry_tick_1513=nil
-  if watch_bad_route(pair, req) then return true end
+  if not target and watch_bad_route(pair, req) then return true end
 
   -- A fixed command refresh restarts Factorio's native pathfinding even
   -- while a unit is navigating correctly. Observe real movement, and only
@@ -2347,7 +2383,22 @@ local function apply_request(pair, req)
       metric("movement_budget_deferred_0577", 1)
       return false
     end
-    local ok = direct_go_to(priest, req, radius, req.distraction)
+    local destination,command_radius=req,radius
+    if target then
+      if stalled and can_retry then Contact1514.reject(req) end
+      local why
+      destination,command_radius,why=Contact1514.select(ensure_root(),pair,req,target,physical_reach)
+      if not destination then
+        pair.movement_controller_state_0418=why
+        return false
+      end
+      if not M.position_allowed(pair,destination,req.reason,{owner=req.owner,
+        ground_route_final_destination=req.ground_route_final_destination or req}) then
+        Contact1514.reject(req);return false
+      end
+    end
+    local ok = direct_go_to(priest,destination,command_radius,req.distraction)
+    if not ok and target then Contact1514.reject(req) end
     if ok then
       if req.last_command_tick ~= 0 then
         local root = ensure_root()
@@ -2357,7 +2408,7 @@ local function apply_request(pair, req)
       req.last_progress_tick = now()
       req.last_progress_position = { x = priest.position.x, y = priest.position.y }
       pair.movement_controller_state_0418 = "moving"
-      pair.movement_controller_last_command_0418 = { tick = now(), x = req.x, y = req.y, reason = req.reason }
+      pair.movement_controller_last_command_0418 = { tick = now(), x = destination.x, y = destination.y, reason = req.reason }
       local root = ensure_root()
       root.stats.commands = (root.stats.commands or 0) + 1; metric("path_engine_commands",1)
       return true
@@ -2594,6 +2645,11 @@ function M.patch_globals()
   end
   _G.tech_priests_stop_movement_0418 = function(pair, reason)
     return M.stop(pair, reason)
+  end
+  _G.tech_priests_release_owned_movement_1514=function(pair,owner,reason)
+    local req=pair and pair.movement_request_0418
+    if req and req.owner==owner then return M.stop(pair,reason) end
+    return false
   end
   _G.tech_priests_movement_status_0418 = function(pair, owner)
     return M.request_status(pair, owner)
