@@ -258,3 +258,10 @@ Change the relevant diagram and ownership/exit description with the source chang
 queries; 0639 retains its existing owner and reconciliation rules but reads
 one live source-membership view per demanded invocation and visits the saved
 roster fairly. Inventory/GUI callbacks no longer service unrelated stations.
+
+1516: 0639 material satisfaction is restricted to targetless known supply
+orders with the actual requested quantity, not physical repair jobs or
+in-flight custody. 0469 requires the repair executor's completion witness
+instead of treating idle/returning mode as a completed repair. 0516 uses
+1514 physical target contact within its existing repair envelope and releases
+its own terminal movement order.

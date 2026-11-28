@@ -213,6 +213,21 @@ local function acknowledge_ammunition(pair, reason)
   return changed or loaded
 end
 
+-- A physical repair/consecration/construction/transfer uses the requested
+-- item as an input; owning that item is not completion of the work.
+local MATERIAL_SOURCE_1516={emergency_acquire=true,doctrine_handle_no_source=true,
+  maybe_supply_scavenge=true,start_scavenge_scan=true}
+local function material_order(order)
+  if type(order)~="table" or order.target or order.supply_target then return false end
+  return (order.kind=="logistics" or order.kind=="scavenge")
+    and MATERIAL_SOURCE_1516[order.source]==true
+end
+local function physical_custody(pair)
+  return pair.direct_acquisition_custody_0513 or pair.machine_logistics_custody_0528
+    or pair.item_family_custody_0702 or pair.inventory_transfer_custody_0687
+    or pair.construction_custody_0338 or pair.repair_pack_custody_0516
+    or pair.station_resupply_custody_1208
+end
 local function requested_items(pair)
   local out = {}
   local function add(item)
@@ -228,14 +243,13 @@ local function requested_items(pair)
   add(pair.inventory_scan and item_from(pair.inventory_scan))
   add(pair.inventory_scan and item_from(pair.inventory_scan.request))
   add(item_from(pair.scavenge))
-  add(item_from(pair.emergency_craft))
-  add(item_from(pair.direct_acquisition_task_0336))
-  add(item_from(pair.active_acquisition_0333))
-  add(item_from(pair.active_order_0469))
+  if material_order(pair.active_order_0469) then add(item_from(pair.active_order_0469)) end
   local q = pair.order_queue_0469
   if q then
-    add(item_from(q.current))
-    for _, order in ipairs(q.pending or {}) do add(item_from(order)) end
+    if material_order(q.current) then add(item_from(q.current)) end
+    for _,order in ipairs(q.pending or {})do
+      if material_order(order)then add(item_from(order))end
+    end
   end
   for _, op in ipairs({ pair.independent_emergency_operation_0184, pair.emergency_operation }) do
     if type(op) == "table" then
@@ -263,6 +277,9 @@ local function clear_op(op, item)
     or (item == "firearm-magazine" and (text:find("survival%-ammo", 1, false) or text:find("firearm%-magazine", 1, false) or text:find("ammo", 1, true)))
     or (item == "repair-pack" and (text:find("survival%-repair", 1, false) or text:find("repair%-pack", 1, false)))
   if not matched then return false end
+  if not (op.last_blocker_0264 or op.last_blocker_0266 or op.last_blocker_0267
+      or op.blocker or (lower(op.phase or ""):find("survival",1,true)
+        and op.phase~="survival-satisfied"))then return false end
   op.last_blocker_0264 = nil
   op.last_blocker_0266 = nil
   op.last_blocker_0267 = nil
@@ -273,23 +290,29 @@ local function clear_op(op, item)
   return true
 end
 
-local function clear_request_state(pair, item, reason)
-  if not (pair and item) then return false end
-  local changed = false
-  if item_matches(pair.logistic_requested_item, item) then pair.logistic_requested_item = nil; pair.logistic_requested_count = nil; changed = true end
-  if item_matches(pair.requested_item, item) then pair.requested_item = nil; changed = true end
-  if item_matches(pair.last_item, item) then pair.last_item = nil; changed = true end
-  if item_matches(pair.active_supply_request, item) then pair.active_supply_request = nil; changed = true end
-  if item_matches(pair.supply_request, item) then pair.supply_request = nil; changed = true end
-  if pair.inventory_scan and (item_matches(pair.inventory_scan, item) or item_matches(pair.inventory_scan.request, item)) then pair.inventory_scan = nil; changed = true end
-  if item_matches(pair.scavenge, item) then pair.scavenge = nil; changed = true end
-  if item_matches(pair.emergency_craft, item) then pair.emergency_craft = nil; changed = true end
-  if item_matches(pair.direct_acquisition_task_0336, item) then pair.direct_acquisition_task_0336 = nil; changed = true end
-  if item_matches(pair.active_acquisition_0333, item) then pair.active_acquisition_0333 = nil; changed = true end
-
-  local q = pair.order_queue_0469
-  if q then
-    if q.current and item_matches(q.current, item) then
+local function clear_request_state(pair,item,reason,have)
+  if not (pair and item)then return false end
+  local changed=false
+  local function satisfied(v,extra_count)
+    if not item_matches(v,item)then return false end
+    local n=type(v)=="table" and (v.count or v.amount or v.required_count) or extra_count
+    return have>=math.max(1,tonumber(n)or 1)
+  end
+  if satisfied(pair.logistic_requested_item,pair.logistic_requested_count)then pair.logistic_requested_item=nil;pair.logistic_requested_count=nil;changed=true end
+  if satisfied(pair.requested_item)then pair.requested_item=nil;changed=true end
+  if satisfied(pair.last_item)then pair.last_item=nil;changed=true end
+  if satisfied(pair.active_supply_request)then pair.active_supply_request=nil;changed=true end
+  if satisfied(pair.supply_request)then pair.supply_request=nil;changed=true end
+  local carrying=physical_custody(pair)
+  if not carrying then
+    if pair.inventory_scan and (satisfied(pair.inventory_scan) or satisfied(pair.inventory_scan.request))then pair.inventory_scan=nil;changed=true end
+    if satisfied(pair.scavenge)then pair.scavenge=nil;changed=true end
+  end
+  -- Durable acquisition/craft state is owned by its executor. A new stock
+  -- receipt clears shortage conclusions, never destroys an in-flight job.
+  local q=pair.order_queue_0469
+  if q and not carrying then
+    if material_order(q.current) and satisfied(q.current) then
       complete_order(q, q.current, item, reason)
       q.current.status = "complete"
       q.current.finished_tick = now()
@@ -301,7 +324,7 @@ local function clear_request_state(pair, item, reason)
     local keep = {}
     q.pending_keys = {}
     for _, order in ipairs(q.pending or {}) do
-      if order and item_matches(order, item) then
+      if material_order(order) and satisfied(order) then
         complete_order(q, order, item, reason)
         changed = true
       elseif order then
@@ -356,7 +379,7 @@ function M.service_pair(pair, reason)
   for item in pairs(requested_items(pair)) do
     local have = count(item)
     if have >= 1 then
-      if clear_request_state(pair, item, reason or "station-supply-present-0639") then
+      if clear_request_state(pair,item,reason or "station-supply-present-0639",have)then
         changed = true
         stat("items_satisfied", 1)
       end

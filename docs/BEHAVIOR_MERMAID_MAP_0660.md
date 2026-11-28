@@ -213,3 +213,15 @@ These are source findings. Their existence does not establish their share of the
 ## Update and evidence rule
 
 Change the relevant diagram and ownership/exit description with the source change. Regenerate the source inventory with `python tools/audit_ups_hotspots_0743.py --write-behavior-maps`, explicitly acknowledge the reviewed curated maps with `--acknowledge-behavior-map-review`, then run `--check-behavior-maps` through the same tool. Generation alone does not bless a changed manual diagram. Follow the [performance validation protocol](UPS_VALIDATION_RUNBOOK_0742.md) for exact source, save, engine version, population, profiling settings, sample window and artifacts. A clean map check proves freshness only.
+
+## 1516 actual repair completion and supply reconciliation
+
+The 0639 reconciler may clear a satisfied material shortage but cannot mark
+repair, consecration, construction, or physical delivery orders complete merely
+because their ingredient is in inventory. Only recognized targetless
+material-request orders are eligible, at their requested count and without
+physical custody. Durable acquisition/craft state is retained for its executor.
+The queue 0469 no longer infers repair completion from an idle mode; 0516
+owns physical health/pack receipts and terminal order completion. Its native
+movement requests carry the exact target and existing four-tile repair reach
+through 1514, and terminal repair cleanup retires only its own movement lease.

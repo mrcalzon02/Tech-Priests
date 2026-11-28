@@ -16,6 +16,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent.parent
 SMOKE = (
+    "physical_repair_order_truth_1516.lua",
     "station_supply_reconcile_1515.lua",
     "station_registration_diagnostic_1515.lua",
     "movement_interaction_contact_1514.lua",
