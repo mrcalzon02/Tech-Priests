@@ -4,15 +4,15 @@
     "commands": 142,
     "dependencies": 724,
     "event_routes": 316,
-    "functions": 11937,
+    "functions": 11938,
     "install_calls": 228,
     "module_string_references": 1023,
     "module_tables": 56,
     "modules": 392,
-    "named_functions": 8755,
+    "named_functions": 8756,
     "potential_literal_reachable_modules": 314,
     "scans": 212,
-    "state_writers": 4582,
+    "state_writers": 4586,
     "storage_roots": 1903,
     "unresolved_loads": 9,
     "wrapper_candidates": 790
@@ -106637,7 +106637,7 @@
               "literal": false
             },
             "fn": {
-              "expression": "function ( ) local acted , processed , failed = M . service_all ( \"broker\" ) return { processed = processed , acted = acted , blocked = 0 , failed = failed , exhausted = processed >= M . max_pairs_per_pulse } end",
+              "expression": "function ( _ , offered ) local acted , processed , failed = M . service_all ( \"broker\" , offered ) return { processed = processed , acted = acted , blocked = 0 , failed = failed , exhausted = processed >= M . max_pairs_per_pulse } end",
               "runtime_value": "not evaluated"
             },
             "interval": {
@@ -106664,7 +106664,7 @@
             }
           },
           "installation": "source-call-site-only",
-          "line": 402,
+          "line": 424,
           "protected_call": true,
           "specification": "literal-table"
         }
@@ -106675,7 +106675,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 397,
+          "line": 419,
           "protected_call": true,
           "target": "scripts.core.runtime_tick_broker",
           "target_scope": "inventoried-runtime-module"
@@ -106684,7 +106684,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 399,
+          "line": 421,
           "protected_call": true,
           "target": "scripts.core.runtime_event_registry",
           "target_scope": "inventoried-runtime-module"
@@ -106697,7 +106697,7 @@
           "event": "on_event",
           "handler": "on_inventory_interaction",
           "kind": "registry-or-helper",
-          "line": 423,
+          "line": 445,
           "options": {
             "category": {
               "expression": "\"inventory\"",
@@ -106883,125 +106883,132 @@
           "line": 148,
           "local": true,
           "name": "available_count",
-          "parameters": "pair , item"
+          "parameters": "pair , item , sources"
         },
         {
           "kind": "declaration",
-          "line": 168,
+          "line": 169,
           "local": true,
           "name": "no_ammo_task",
           "parameters": "task"
         },
         {
           "kind": "declaration",
-          "line": 174,
+          "line": 175,
           "local": true,
           "name": "acknowledge_ammunition",
           "parameters": "pair , reason"
         },
         {
           "kind": "declaration",
-          "line": 215,
+          "line": 216,
           "local": true,
           "name": "requested_items",
           "parameters": "pair"
         },
         {
           "kind": "declaration",
-          "line": 217,
+          "line": 218,
           "local": true,
           "name": "add",
           "parameters": "item"
         },
         {
           "kind": "declaration",
-          "line": 250,
+          "line": 251,
           "local": true,
           "name": "complete_order",
           "parameters": "q , order , item , reason"
         },
         {
           "kind": "declaration",
-          "line": 258,
+          "line": 259,
           "local": true,
           "name": "clear_op",
           "parameters": "op , item"
         },
         {
           "kind": "declaration",
-          "line": 275,
+          "line": 276,
           "local": true,
           "name": "clear_request_state",
           "parameters": "pair , item , reason"
         },
         {
           "kind": "declaration",
-          "line": 326,
+          "line": 327,
           "local": false,
           "name": "M.item_satisfied",
           "parameters": "pair , item"
         },
         {
           "kind": "declaration",
-          "line": 332,
+          "line": 333,
           "local": false,
           "name": "M.ammunition_available",
           "parameters": "pair , reason"
         },
         {
           "kind": "declaration",
-          "line": 337,
+          "line": 338,
           "local": false,
           "name": "M.service_pair",
           "parameters": "pair , reason"
         },
         {
           "kind": "declaration",
-          "line": 360,
+          "line": 345,
+          "local": true,
+          "name": "count",
+          "parameters": "item"
+        },
+        {
+          "kind": "declaration",
+          "line": 370,
           "local": true,
           "name": "event_pair",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 372,
+          "line": 385,
           "local": true,
           "name": "on_inventory_interaction",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 377,
+          "line": 390,
           "local": false,
           "name": "M.service_all",
-          "parameters": "reason"
+          "parameters": "reason , offered_budget"
         },
         {
           "kind": "declaration",
-          "line": 394,
+          "line": 416,
           "local": false,
           "name": "M.install",
           "parameters": ""
         },
         {
           "kind": "assigned-function",
-          "line": 409,
+          "line": 431,
           "local": false,
           "name": "fn",
-          "parameters": ""
+          "parameters": "_ , offered"
         }
       ],
       "install_calls": [],
-      "lines": 439,
+      "lines": 461,
       "module": "scripts.core.station_supply_satisfaction_0639",
       "module_string_references": [
         {
-          "line": 397,
+          "line": 419,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_tick_broker"
         },
         {
-          "line": 399,
+          "line": 421,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_event_registry"
         }
@@ -107010,7 +107017,7 @@
       "path": "scripts/core/station_supply_satisfaction_0639.lua",
       "reachability": "potential-literal-require-path",
       "scans": [],
-      "sha256": "a4fc3abe7548fde7b48be8051d39e9b6a6a8730f96acb9fcbb7848ac62683cc7",
+      "sha256": "8f8e855651127d3b18d23f8be41b0693ec829fc367dc06d08ba10fe8f410ac7d",
       "state_writers": [
         {
           "kind": "state-assignment",
@@ -107030,13 +107037,8 @@
         },
         {
           "kind": "state-assignment",
-          "line": 179,
-          "target": "pair.active_task"
-        },
-        {
-          "kind": "state-assignment",
           "line": 180,
-          "target": "pair.active_task_0285"
+          "target": "pair.active_task"
         },
         {
           "kind": "state-assignment",
@@ -107045,118 +107047,123 @@
         },
         {
           "kind": "state-assignment",
-          "line": 186,
-          "target": "pair.last_combat_fail_tick_0293"
+          "line": 182,
+          "target": "pair.active_task_0285"
         },
         {
           "kind": "state-assignment",
           "line": 187,
-          "target": "pair.last_combat_fail_tick_0295"
+          "target": "pair.last_combat_fail_tick_0293"
         },
         {
           "kind": "state-assignment",
           "line": 188,
-          "target": "pair.next_ammo_supply_retry_tick_0295"
+          "target": "pair.last_combat_fail_tick_0295"
         },
         {
           "kind": "state-assignment",
           "line": 189,
-          "target": "pair.next_no_ammo_prime_retry_0472"
+          "target": "pair.next_ammo_supply_retry_tick_0295"
         },
         {
           "kind": "state-assignment",
           "line": 190,
-          "target": "pair.next_proxy_ammo_load_tick_0472"
+          "target": "pair.next_no_ammo_prime_retry_0472"
         },
         {
           "kind": "state-assignment",
           "line": 191,
+          "target": "pair.next_proxy_ammo_load_tick_0472"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 192,
           "target": "pair.next_combat_service_tick_0293"
         },
         {
           "kind": "state-assignment",
-          "line": 200,
+          "line": 201,
           "target": "pair.mode"
         },
         {
           "kind": "state-assignment",
-          "line": 203,
+          "line": 204,
           "target": "pair.ammunition_available_0648"
         },
         {
           "callee": "table.remove",
           "kind": "mutation-call-candidate",
-          "line": 254,
+          "line": 255,
           "protected_call": false
         },
         {
           "kind": "state-assignment",
-          "line": 278,
+          "line": 279,
           "target": "pair.logistic_requested_count"
         },
         {
           "kind": "state-assignment",
-          "line": 278,
+          "line": 279,
           "target": "pair.logistic_requested_item"
         },
         {
           "kind": "state-assignment",
-          "line": 279,
+          "line": 280,
           "target": "pair.requested_item"
         },
         {
           "kind": "state-assignment",
-          "line": 280,
+          "line": 281,
           "target": "pair.last_item"
         },
         {
           "kind": "state-assignment",
-          "line": 281,
+          "line": 282,
           "target": "pair.active_supply_request"
         },
         {
           "kind": "state-assignment",
-          "line": 282,
+          "line": 283,
           "target": "pair.supply_request"
         },
         {
           "kind": "state-assignment",
-          "line": 283,
+          "line": 284,
           "target": "pair.inventory_scan"
         },
         {
           "kind": "state-assignment",
-          "line": 284,
+          "line": 285,
           "target": "pair.scavenge"
         },
         {
           "kind": "state-assignment",
-          "line": 285,
+          "line": 286,
           "target": "pair.emergency_craft"
         },
         {
           "kind": "state-assignment",
-          "line": 286,
+          "line": 287,
           "target": "pair.direct_acquisition_task_0336"
         },
         {
           "kind": "state-assignment",
-          "line": 287,
+          "line": 288,
           "target": "pair.active_acquisition_0333"
         },
         {
           "kind": "state-assignment",
-          "line": 297,
+          "line": 298,
           "target": "pair.active_order_0469"
         },
         {
           "kind": "state-assignment",
-          "line": 319,
+          "line": 320,
           "target": "pair.last_supply_satisfied_0639"
         },
         {
           "kind": "state-assignment",
-          "line": 320,
+          "line": 321,
           "target": "pair.mode"
         },
         {
@@ -107166,17 +107173,37 @@
         },
         {
           "kind": "state-assignment",
-          "line": 429,
+          "line": 379,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 386,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 400,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 401,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 451,
           "target": "_G.TechPriestsStationSupplySatisfaction0639"
         },
         {
           "kind": "state-assignment",
-          "line": 430,
+          "line": 452,
           "target": "_G.tech_priests_writ_item_satisfied_0639"
         },
         {
           "kind": "state-assignment",
-          "line": 431,
+          "line": 453,
           "target": "_G.tech_priests_station_ammunition_available_0648"
         }
       ],
@@ -137836,7 +137863,7 @@
           "line": 265,
           "local": false,
           "name": "tech_priests_0247_report_station_registration",
-          "parameters": "station , context"
+          "parameters": "station , context , include_nearby"
         },
         {
           "kind": "declaration",
@@ -138628,7 +138655,7 @@
           "static_risk_hint": "global-filtered"
         }
       ],
-      "sha256": "7a17cb329b4e41c5568ce70bf855c011b97370c9e64093c4097d84459a1d350b",
+      "sha256": "bd129903930f66bc745c46661fd434337951b8f29603f810983298d4f9d7534c",
       "state_writers": [
         {
           "kind": "state-assignment",
@@ -157067,7 +157094,7 @@
     }
   ],
   "schema": "tech-priests-behavior-source-inventory-v1",
-  "source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
+  "source_digest": "0b6926c000efe772d4beb46896bc513356b174ed727ae5940dc48ecabbda21d0",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",

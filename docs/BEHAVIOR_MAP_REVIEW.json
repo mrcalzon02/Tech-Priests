@@ -3,7 +3,7 @@
     {
       "covered_source_files": 392,
       "path": "docs/BEHAVIOR_FUNCTION_MAP_0659.md",
-      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
+      "reviewed_source_digest": "0b6926c000efe772d4beb46896bc513356b174ed727ae5940dc48ecabbda21d0",
       "sha256": "aef4cbac52bf076679f909312d14bdc2ab07752922bc2148615a5c9fd40bf439",
       "source_patterns": [
         "control.lua",
@@ -15,7 +15,7 @@
       "covered_source_files": 19,
       "path": "docs/BEHAVIOR_MERMAID_FUNCTION_DRILLDOWN_0661.md",
       "reviewed_source_digest": "7a7bd82d2a42a47810be7207f571a031d52f43994256746b380553c1c20a8d1b",
-      "sha256": "9941b5dd928092bc16f18c105733a7b062b3d478e4593d01219e620cc06d5a39",
+      "sha256": "2be1aead0a38559294cde423c2e681e5af23e50e95f827f23f4b2e723d8a55c6",
       "source_patterns": [
         "scripts/core/planning_constraints_0646.lua",
         "scripts/core/logistics_fetch_executor_0527.lua",
@@ -218,7 +218,7 @@
     {
       "covered_source_files": 392,
       "path": "docs/BEHAVIOR_MERMAID_MAP_0660.md",
-      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
+      "reviewed_source_digest": "0b6926c000efe772d4beb46896bc513356b174ed727ae5940dc48ecabbda21d0",
       "sha256": "d2b71e961df741a2ccbc2d39de42841543a7e7cde99f9ee500bb4f23a01a62bf",
       "source_patterns": [
         "control.lua",
@@ -229,8 +229,8 @@
     {
       "covered_source_files": 392,
       "path": "docs/RECOVERY_AUTHORITY_MAP_CURRENT.md",
-      "reviewed_source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
-      "sha256": "87c3a8102c1c345bd1fd7aa3e75d07cd9d7d2093d9820d7dd970dff421b0b9fc",
+      "reviewed_source_digest": "0b6926c000efe772d4beb46896bc513356b174ed727ae5940dc48ecabbda21d0",
+      "sha256": "ea6b532e1c62af53f9d8d2f646d1b95e9974da9633811b892748b9e4c6428802",
       "source_patterns": [
         "control.lua",
         "scripts/**/*.lua",
@@ -240,7 +240,7 @@
   ],
   "review_meaning": "Explicit source/diagram review acknowledgment; no semantic or runtime proof.",
   "schema": "tech-priests-behavior-map-review-v1",
-  "source_digest": "8d923873785e413dde3581046a68d6f594fbd6f9a3001c25e1305806b29db5c6",
+  "source_digest": "0b6926c000efe772d4beb46896bc513356b174ed727ae5940dc48ecabbda21d0",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",
