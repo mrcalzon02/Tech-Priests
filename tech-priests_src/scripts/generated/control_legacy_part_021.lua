@@ -974,32 +974,23 @@ TECH_PRIESTS_0313_GLOW_PREDECESSOR_CAPTURE_RETIRED = true
 -- 0.1.674-dev / 0784: canonical 0312 owns the beam directly.
 TECH_PRIESTS_0313_BEAM_PREDECESSOR_CAPTURE_RETIRED = true
 
--- Best-effort movement speed bonus. Unit prototypes do not expose a clean
--- per-force exoskeleton modifier, so this is intentionally conservative and
--- protected. If Factorio exposes LuaEntity.speed for this unit, it nudges it;
--- otherwise it records the bonus for later native use without crashing.
+-- 1513: apply the declared exoskeleton multiplier once to prototype speed.
+-- Normalize previously inflated saved units; do not increment current speed.
+local ResearchMobility1513=require("scripts.core.research_mobility_1513")
 function tech_priests_0313_apply_pair_research_bonuses(pair)
-  if not (pair and pair.priest and pair.priest.valid) then return end
-  local profile = tech_priests_0313_force_upgrade_profile(pair.priest.force)
-  pair.research_bonuses_0313 = profile
-  if profile.exoskeleton then
-    pcall(function()
-      local current = pair.priest.speed or 0
-      if current and current > 0 then pair.priest.speed = math.min(current * 1.08, current + 0.015) end
-    end)
-  end
+  if not(pair and pair.priest and pair.priest.valid)then return end
+  local profile=tech_priests_0313_force_upgrade_profile(pair.priest.force)
+  pair.research_bonuses_0313=profile
+  return ResearchMobility1513.apply(pair,profile)
 end
 
-TechPriestsRuntimeEventRegistry.on_nth_tick(37, function()
+TechPriestsRuntimeEventRegistry.on_nth_tick(37,function()
   tech_priests_0313_refresh_research_bonuses("movement-service")
-  if not (storage and storage.tech_priests and storage.tech_priests.pairs_by_station) then return end
-  local processed = 0
-  for _, pair in pairs(storage.tech_priests.pairs_by_station) do
-    tech_priests_0313_apply_pair_research_bonuses(pair)
-    processed = processed + 1
-    if processed >= 64 then break end
+  local root=storage and storage.tech_priests
+  if root and root.pairs_by_station then
+    ResearchMobility1513.service(root,root.pairs_by_station,tech_priests_0313_force_upgrade_profile,64)
   end
-end)
+end,{owner="research-mobility-0313",route="absolute-profile-1513",category="movement"})
 
 TechPriestsRuntimeEventRegistry.on_init(function() tech_priests_0313_refresh_research_bonuses("init") end)
 TechPriestsRuntimeEventRegistry.on_configuration_changed(function() tech_priests_0313_refresh_research_bonuses("configuration-changed") end)

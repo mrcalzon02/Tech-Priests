@@ -179,6 +179,34 @@ runs for uninstrumented performance acceptance. Native external commands are
 observed, but the initiating caller cannot always be identified by this mod.
 See [trace diagnostic procedure](OWNER_MOVEMENT_INTENT_TRACE_1512.md).
 
+## 1513 researched mobility and native wander
+
+The 1512 native trace showed progressively rising runtime maximum speed with
+unchanged prototype speed and native wander during unchanged movement intent.
+The exact 1.0.4 package audit identified fragment 021's 37-tick 0313 research
+callback multiplying/incrementing current speed. 1513 applies the declared
+1.35 exoskeleton multiplier once to prototype speed, with an identity/profile
+stamp; old inflated saves and research changes are normalized. A fair 64-pair
+cursor and per-pulse force profile reuse replace the fixed roster prefix.
+Original rail characters and the Void backend remain separate.
+
+```mermaid
+flowchart TD
+    Tick["Existing 0313 research pulse"] --> Profile["Read force profile per visited force"]
+    Profile --> Check{"Changed identity or research?"}
+    Check -->|yes| Apply["Set absolute prototype speed × multiplier"]
+    Check -->|no| Skip["No speed mutation"]
+    Lease["Active 0418 issued movement"] --> Native["Read engine command"]
+    Native -->|wander| Stop["Stop; retain same authorized lease"]
+    Stop --> Retry["60-tick retry using existing command admission"]
+    Native -->|ordinary| Continue["Continue normal movement service"]
+```
+
+No simulation cadence reduction. Native command completion events and runtime
+speed changes are retained by the opt-in 1512 trace. The native wander guard
+does not issue new commands for correctly advancing routes. Native proof of
+productive work and safe return is still required.
+
 ## Native ground speed and appearance
 
 The ground priest constructor now uses the native Engineer's `running_speed`

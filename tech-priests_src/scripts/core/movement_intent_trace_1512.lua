@@ -81,7 +81,7 @@ function M.site(level)
  local f=debug and debug.getinfo
  if type(f)~="function" then return "unavailable" end
  -- Do not use pcall(getinfo,level): the pcall frame shifts the level.
- local ok,v=pcall(function()return f((level or 3)+1,"Sl")end)
+ local ok,v=pcall(function()return f((level or 3)+2,"Sl")end)
  if not ok or not v then return "unavailable" end
  return tostring(v.short_src or v.source or "?")..":"..tostring(v.currentline or "?")
 end
@@ -184,6 +184,14 @@ end
 function M.native_snapshot(priest)
  return native(priest,false)
 end
+function M.completed(event)
+ local t,w=watched(event and event.unit_number)
+ if not w then return end
+ local p=w.priest;local pair=storage.tech_priests.pairs_by_station[w.station]
+ if not(valid(p) and pair and pair.priest==p)then return end
+ append(t,w,"native-command-completed",{result=scalar(event.result),was_distracted=event.was_distracted==true,
+  intent=request_snapshot(pair.movement_request_0418),native=native(p,false)})
+end
 function M.note(pair,kind,detail)
  local t,w=watched(entity_id(pair and pair.priest));if not w then return end
  append(t,w,kind,{detail=detail,live=request_snapshot(pair.movement_request_0418),native=native(pair.priest,true)})
@@ -217,7 +225,7 @@ local function sample_one(t,w)
  local tp=storage.tech_priests
  local pair=tp.pairs_by_station and tp.pairs_by_station[w.station]
  local p=w.priest
- if not valid(p) or not pair or pair.priest~=p then
+ if not valid(p) or not pair or not valid(pair.station) or pair.priest~=p then
   if not w.lost then append(t,w,"identity-changed",{valid=valid(p)==true,
     current=entity_id(pair and pair.priest)});w.lost=true end
   return
@@ -263,6 +271,13 @@ local function sample_one(t,w)
   end
   row.goal_mismatch=req and req.goal and n.command and n.command.goal
     and not same_pos(req.goal,n.command.goal) or false
+  if old.native.speed~=nil and n.speed~=nil and old.native.speed~=n.speed then
+   row.speed_change=n.speed-old.native.speed
+   w.stats.speed_changes=(w.stats.speed_changes or 0)+1
+   if not w.first_speed_change then w.first_speed_change={tick=now(),from=old.native.speed,to=n.speed,prototype=n.prototype_speed}end
+  end
+  w.stats.max_runtime_speed=math.max(w.stats.max_runtime_speed or 0,n.speed or 0)
+  w.stats.max_effective_speed=math.max(w.stats.max_effective_speed or 0,n.effective_speed or 0)
   row.step_per_tick=row.step/math.max(1,row.dt)
   if row.step_per_tick>1 then w.stats.excess_steps=(w.stats.excess_steps or 0)+1 end
   w.stats.max_step=math.max(w.stats.max_step or 0,row.step_per_tick)
@@ -299,7 +314,9 @@ function M.summary()
   rows[#rows+1]={station=w.station,priest=id,lost=w.lost==true,
    first_away=w.incidents.away and w.incidents.away.tick,
    first_excess=w.incidents.excess and w.incidents.excess.tick,
-   max_step=w.stats.max_step,max_home=w.stats.max_home,excess_steps=w.stats.excess_steps or 0}
+   max_step=w.stats.max_step,max_home=w.stats.max_home,excess_steps=w.stats.excess_steps or 0,
+   max_runtime_speed=w.stats.max_runtime_speed,max_effective_speed=w.stats.max_effective_speed,
+   speed_changes=w.stats.speed_changes or 0,first_speed_change=w.first_speed_change}
  end
  return {enabled=t.enabled==true,workers=#t.order,start=t.start,until_tick=t.until_tick,
   sequence=t.sequence,exporting=t.export~=nil,path=t.export_path,rows=rows}

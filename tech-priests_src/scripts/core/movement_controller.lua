@@ -544,7 +544,7 @@ local function direct_stop_impl(priest)
   if priest.type=="character" then
     return pcall(function() priest.walking_state={walking=false} end)
   end
-  local command={type=defines.command.stop}
+  local command={type=defines.command.stop,distraction=defines.distraction.none}
   local ok,accepted=pcall(function()
     local commandable=priest.commandable
     if not (commandable and commandable.valid) then return false end
@@ -2205,6 +2205,28 @@ local function watch_bad_route(pair, req)
   return false
 end
 
+-- Native command 6 (wander) was witnessed with unchanged active intent.
+-- Stop that unowned command and retry the SAME goal under existing admission.
+local function native_wander_recovery(pair,req)
+  local p=pair.priest
+  if p.type~="unit" or not(defines and defines.command and defines.command.wander) or req.last_command_tick==0 then return false end
+  local ok,cmd=pcall(function()
+    local c=p.commandable;return c and c.valid and c.command or nil
+  end)
+  if not ok or not cmd or cmd.type~=defines.command.wander then return false end
+  if IntentTrace1512.watching(pair)then IntentTrace1512.note(pair,"native-wander-during-lease",
+    {issued_tick=req.last_command_tick,owner=req.owner,reason=req.reason})end
+  if direct_stop(p)then
+    req.last_command_tick=0;req.native_retry_tick_1513=now()+60
+    req.last_progress_position={x=p.position.x,y=p.position.y};req.last_progress_tick=now()
+    req.recovery_route_origin={x=p.position.x,y=p.position.y};req.recovery_last_position={x=p.position.x,y=p.position.y}
+    req.recovery_last_motion_tick=now();req.recovery_wrong_direction_since=nil;req.recovery_wrong_position_since=nil
+    pair.movement_controller_state_0418="native-wander-stopped-1513"
+    local r=ensure_root();r.stats.native_wander_stops_1513=(r.stats.native_wander_stops_1513 or 0)+1
+  end
+  return true
+end
+
 local function apply_request(pair, req)
   if not (pair and pair.priest and pair.priest.valid and req) then return false end
   local priest = pair.priest
@@ -2302,6 +2324,9 @@ local function apply_request(pair, req)
 
   -- A sustained wrong position, direction or stall triggers a budgeted
   -- native repath to the authorized goal, never a coordinate relocation.
+  if native_wander_recovery(pair,req)then return false end
+  if (req.native_retry_tick_1513 or 0)>now()then return false end
+  req.native_retry_tick_1513=nil
   if watch_bad_route(pair, req) then return true end
 
   -- A fixed command refresh restarts Factorio's native pathfinding even
@@ -2826,6 +2851,10 @@ function M.install()
   if registry and defines and defines.events and defines.events.on_tick then
     local registered=registry.on_event(defines.events.on_tick,IntentTrace1512.tick,nil,
       {owner="movement_controller",route="opt-in-intent-trace-1512",category="diagnostic",priority=3000})
+    if defines.events.on_ai_command_completed then
+      registry.on_event(defines.events.on_ai_command_completed,IntentTrace1512.completed,nil,
+        {owner="movement_controller",route="opt-in-native-command-completion-1513",category="diagnostic",priority=3000})
+    end
     if not registered and log then log("[Tech-Priests] movement intent trace registration refused")end
   end
   if log then log("[Tech-Priests recovery] canonical movement controller installed; ground envelope enforcement integrated and void backend delegated") end
