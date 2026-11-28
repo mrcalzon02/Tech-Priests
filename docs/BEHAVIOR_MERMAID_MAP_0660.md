@@ -225,3 +225,26 @@ The queue 0469 no longer infers repair completion from an idle mode; 0516
 owns physical health/pack receipts and terminal order completion. Its native
 movement requests carry the exact target and existing four-tile repair reach
 through 1514, and terminal repair cleanup retires only its own movement lease.
+
+## 1517 emergency reserve cannot terminate physical repair
+
+Native diagnostic [46198234487](https://github.com/mrcalzon02/Dens-Mortis/actions/runs/46198234487)
+recorded twelve repair admissions at tick 660 and false completion by 0497
+at tick 680. The compatibility reserve delegates targeted live-stock
+reconciliation to 0639; it cannot write or resize canonical orders, and
+targeted physical assignments are not short-circuited by stock availability.
+
+```mermaid
+flowchart TD
+ A[0497 critical supply available] --> B[0639 targeted live stock reconciliation]
+ B --> C{Targetless material order, enough stock and no custody?}
+ C -->|Yes| D[Complete material request only]
+ C -->|No| E[Preserve physical order, executor and movement ownership]
+ E --> F[0510 dispatcher invokes 0516 repair executor]
+ F --> G{Physical terminal receipt?}
+ G -->|No| F
+ G -->|Yes| H[0469 completes repair order]
+```
+
+0497 network reserve transfer and 0478 legacy movement remain audit
+targets; no physical logistics or headed performance acceptance is claimed.

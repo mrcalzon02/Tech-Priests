@@ -36,6 +36,7 @@ M.reserve_floor = {
 }
 
 local previous = {}
+local Supply = require("scripts.core.station_supply_satisfaction_0639")
 
 local function now() return game and game.tick or 0 end
 local function valid(e) return e and e.valid end
@@ -178,7 +179,7 @@ local function request_item(pair)
       or item_from(pair.emergency_craft)
       or item_from(pair.direct_acquisition_task_0336)
       or pair.logistic_requested_item
-      or item_from(pair.active_order_0469)
+      or (Supply.is_material_order(pair.active_order_0469) and item_from(pair.active_order_0469) or nil)
 end
 
 local function safe_inv(entity, inv_id)
@@ -314,13 +315,7 @@ local function clamp_pair(pair)
   }) do
     changed = clamp_table_request(t) or changed
   end
-  local q = pair.order_queue_0469
-  if q then
-    if q.current and is_critical(q.current.item) and tonumber(q.current.count or 1) ~= 1 then q.current.count = 1; changed = true end
-    for _, order in ipairs(q.pending or {}) do
-      if order and is_critical(order.item) and tonumber(order.count or 1) ~= 1 then order.count = 1; changed = true end
-    end
-  end
+  -- The one-unit emergency doctrine must not resize canonical work orders.
   if changed then
     stat("clamped_requests")
     local item = request_item(pair)
@@ -342,61 +337,14 @@ end
 
 local function clear_supply_state(pair, item, reason)
   if not pair or not item then return false end
-  local changed = false
-  if pair.logistic_requested_item == item then pair.logistic_requested_item = nil; pair.logistic_requested_count = nil; changed = true end
-  if item_matches(pair.active_supply_request, item) then pair.active_supply_request = nil; changed = true end
-  if item_matches(pair.supply_request, item) then pair.supply_request = nil; changed = true end
-  if pair.inventory_scan and (item_matches(pair.inventory_scan, item) or item_matches(pair.inventory_scan.request, item)) then pair.inventory_scan = nil; changed = true end
-  if item_matches(pair.scavenge, item) then pair.scavenge = nil; changed = true end
-  if item_matches(pair.emergency_craft, item) then pair.emergency_craft = nil; changed = true end
-  if item_matches(pair.direct_acquisition_task_0336, item) then pair.direct_acquisition_task_0336 = nil; changed = true end
-  if item_matches(pair.active_acquisition_0333, item) then pair.active_acquisition_0333 = nil; changed = true end
-  if clear_pending_request(pair, item) then changed = true end
-
-  local q = pair.order_queue_0469
-  if q then
-    if q.current and q.current.item == item then
-      q.history = q.history or {}
-      q.history[#q.history + 1] = { key = q.current.key, kind = q.current.kind, item = q.current.item, status = "complete", reason = reason or "emergency-satisfied-0497", tick = now() }
-      while #q.history > 12 do table.remove(q.history, 1) end
-      q.current.status = "complete"
-      q.current.finished_tick = now()
-      q.current.finish_reason = reason or "emergency-satisfied-0497"
-      q.current = nil
-      pair.active_order_0469 = nil
-      changed = true
-    end
-    local keep = {}
-    q.pending_keys = {}
-    for _, order in ipairs(q.pending or {}) do
-      if order and order.item == item then
-        q.history = q.history or {}
-        q.history[#q.history + 1] = { key = order.key, kind = order.kind, item = order.item, status = "complete", reason = reason or "emergency-satisfied-0497", tick = now() }
-        changed = true
-      elseif order and order.key then
-        keep[#keep + 1] = order
-        q.pending_keys[order.key] = true
-      end
-    end
-    q.pending = keep
-  end
-
-  local op = pair.independent_emergency_operation_0184
-  if type(op) == "table" and op.last_item == item then
-    op.last_blocker_0264 = nil
-    op.last_blocker_0266 = nil
-    op.last_blocker_0267 = nil
-    op.satisfied_item_0497 = item
-    op.satisfied_tick_0497 = now()
-    if lower(op.phase):find("survival", 1, true) then op.phase = "survival-satisfied" end
-    changed = true
-  end
-
+  -- 1517: stock availability is not a physical-work terminal receipt.
+  -- Delegate; never edit the canonical queue or destroy executor state here.
+  local changed=Supply.reconcile_item(pair,item,reason or "emergency-satisfied-0497")
+  if clear_pending_request(pair,item) then changed=true end
   if changed then
     stat("satisfied_requests")
-    pair.last_emergency_supply_satisfied_0497 = { tick = now(), item = item, reason = reason }
-    if pair.mode and lower(pair.mode):find("emergency", 1, true) then pair.mode = "returning" end
-    record("satisfied-emergency-request", pair, "item=" .. tostring(item) .. " reason=" .. tostring(reason))
+    pair.last_emergency_supply_satisfied_0497={tick=now(),item=item,reason=reason}
+    record("satisfied-emergency-request",pair,"item="..tostring(item).." reason="..tostring(reason))
   end
   return changed
 end
@@ -616,6 +564,11 @@ function M.install_wrappers()
     previous.assign_task = rawget(_G, "tech_priests_0285_assign_task")
     _G.TECH_PRIESTS_0497_PRE_ASSIGN_TASK = previous.assign_task
     _G.tech_priests_0285_assign_task = function(pair, task, reason)
+      -- Never replace targeted physical work with a supply receipt.
+      local kind=type(task)=="table" and lower(task.kind or task.type) or ""
+      local material=type(task)=="table" and not (task.target or task.entity or task.source or task.position)
+        and (kind=="logistics" or kind=="supply" or kind=="scavenge")
+      if not material then return previous.assign_task(pair,task,reason) end
       clamp_table_request(task)
       local item = item_from(task)
       if is_critical(item) and satisfy_if_possible(pair, item, "pre-assign-critical-present-0497") then return true end

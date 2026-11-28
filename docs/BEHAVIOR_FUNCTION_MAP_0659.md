@@ -87,3 +87,12 @@ For every timed route record category, interval, offered work count, actual work
 ## Update and evidence rule
 
 Change the relevant diagram and ownership/exit description with the source change. Regenerate the source inventory with `python tools/audit_ups_hotspots_0743.py --write-behavior-maps`, explicitly acknowledge the reviewed curated maps with `--acknowledge-behavior-map-review`, then run `--check-behavior-maps` through the same tool. Generation alone does not bless a changed manual diagram. Follow the [performance validation protocol](UPS_VALIDATION_RUNBOOK_0742.md) for exact source, save, engine version, population, profiling settings, sample window and artifacts. A clean map check proves freshness only.
+
+## 1517 emergency reserve completion ownership
+
+| Route | Authority and exit |
+|---|---|
+| 0497 critical stock receipt | Delegates to 0639; clears its own retry state, not canonical work orders or custody. |
+| 0639 targeted reconciliation | Shares the periodic reconciler's live count, material-order predicate and custody check. |
+| 0516 physical repair | Owns actual health and pack receipts; 0469 owns the terminal queue transition. |
+| 0478 remote-work movement | Independent legacy route; retest overlap after eliminating false repair completion. |

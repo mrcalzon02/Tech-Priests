@@ -1,4 +1,4 @@
-name: Verify physical repair order completion authority
+name: Verify emergency reserve and physical repair order completion authority 1517
 on:
   push:
     branches: [main]
@@ -58,6 +58,8 @@ jobs:
           luac5.4 -p tech-priests_src/scripts/core/interaction_contact_1514.lua
           luac5.4 -p tech-priests_src/scripts/core/order_queue_0469.lua
           luac5.4 -p tech-priests_src/scripts/core/repair_executor_0516.lua
+          luac5.4 -p tech-priests_src/scripts/core/emergency_supply_reserve_0497.lua
+          luac5.4 -p tech-priests_src/scripts/core/station_supply_satisfaction_0639.lua
           lua5.4 tests/unit/physical_repair_order_truth_1516.lua
           lua5.4 tests/unit/station_supply_reconcile_1515.lua
           lua5.4 tests/unit/station_registration_diagnostic_1515.lua

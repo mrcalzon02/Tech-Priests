@@ -222,6 +222,7 @@ local function material_order(order)
   return (order.kind=="logistics" or order.kind=="scavenge")
     and MATERIAL_SOURCE_1516[order.source]==true
 end
+M.is_material_order=material_order
 local function physical_custody(pair)
   return pair.direct_acquisition_custody_0513 or pair.machine_logistics_custody_0528
     or pair.item_family_custody_0702 or pair.inventory_transfer_custody_0687
@@ -345,6 +346,15 @@ local function clear_request_state(pair,item,reason,have)
     record("satisfied-stale-supply-0639", pair, "item=" .. safe(item) .. " reason=" .. safe(reason), true)
   end
   return changed
+end
+
+-- Compatibility callers use the same live-stock, exact-count and custody rules.
+function M.reconcile_item(pair,item,reason)
+  item=canonical_item(item)
+  if not valid_pair(pair) or not critical_item(item) or root().enabled==false then return false end
+  local have=available_count(pair,item)
+  if have<1 then return false end
+  return clear_request_state(pair,item,reason or "station-supply-present-0639",have)
 end
 
 function M.item_satisfied(pair, item)
