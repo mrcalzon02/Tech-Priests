@@ -2,18 +2,18 @@
   "counts": {
     "broker_services": 56,
     "commands": 142,
-    "dependencies": 722,
-    "event_routes": 315,
-    "functions": 11920,
+    "dependencies": 723,
+    "event_routes": 316,
+    "functions": 11925,
     "install_calls": 228,
-    "module_string_references": 1021,
+    "module_string_references": 1022,
     "module_tables": 56,
-    "modules": 390,
-    "named_functions": 8740,
-    "potential_literal_reachable_modules": 312,
+    "modules": 391,
+    "named_functions": 8745,
+    "potential_literal_reachable_modules": 313,
     "scans": 212,
-    "state_writers": 4574,
-    "storage_roots": 1904,
+    "state_writers": 4579,
+    "storage_roots": 1903,
     "unresolved_loads": 9,
     "wrapper_candidates": 789
   },
@@ -71143,7 +71143,7 @@
             }
           },
           "installation": "source-call-site-only",
-          "line": 2819,
+          "line": 2844,
           "protected_call": false,
           "specification": "literal-table"
         },
@@ -71186,7 +71186,7 @@
             }
           },
           "installation": "source-call-site-only",
-          "line": 2820,
+          "line": 2845,
           "protected_call": false,
           "specification": "literal-table"
         },
@@ -71235,7 +71235,7 @@
             }
           },
           "installation": "source-call-site-only",
-          "line": 2821,
+          "line": 2846,
           "protected_call": false,
           "specification": "literal-table"
         }
@@ -71248,7 +71248,7 @@
             "function ( event ) local player = event and event . player_index and game . get_player ( event . player_index ) if player and not player . admin then player . print ( \"Administrator required for trace.\" ) ; return end local action , ticks = …"
           ],
           "callee": "commands.add_command",
-          "line": 2702,
+          "line": 2727,
           "protected_call": false
         },
         {
@@ -71258,7 +71258,7 @@
             "function ( event ) local player = event and event . player_index and game . get_player ( event . player_index ) or nil if not ( player and player . valid ) then return end local pair = selected_pair ( player ) local root = ensure_root ( ) i …"
           ],
           "callee": "commands.add_command",
-          "line": 2726,
+          "line": 2751,
           "protected_call": false
         }
       ],
@@ -71366,7 +71366,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 2813,
+          "line": 2838,
           "protected_call": false,
           "target": "scripts.core.runtime_tick_broker",
           "target_scope": "inventoried-runtime-module"
@@ -71375,7 +71375,7 @@
           "callee": "require",
           "execution": "conditional-or-unconditional; not evaluated",
           "kind": "literal-require",
-          "line": 2825,
+          "line": 2850,
           "protected_call": false,
           "target": "scripts.core.runtime_event_registry",
           "target_scope": "inventoried-runtime-module"
@@ -71388,7 +71388,7 @@
           "event": "on_event",
           "handler": "IntentTrace1512 . tick",
           "kind": "registry-or-helper",
-          "line": 2827,
+          "line": 2852,
           "options": {
             "category": {
               "expression": "\"diagnostic\"",
@@ -71410,6 +71410,37 @@
           "protected_call": false,
           "selector": {
             "expression": "defines . events . on_tick",
+            "runtime_value": "not evaluated"
+          }
+        },
+        {
+          "action": "register-or-forward",
+          "callee": "registry.on_event",
+          "event": "on_event",
+          "handler": "IntentTrace1512 . completed",
+          "kind": "registry-or-helper",
+          "line": 2855,
+          "options": {
+            "category": {
+              "expression": "\"diagnostic\"",
+              "literal": "diagnostic"
+            },
+            "owner": {
+              "expression": "\"movement_controller\"",
+              "literal": "movement_controller"
+            },
+            "priority": {
+              "expression": "3000",
+              "literal": 3000
+            },
+            "route": {
+              "expression": "\"opt-in-native-command-completion-1513\"",
+              "literal": "opt-in-native-command-completion-1513"
+            }
+          },
+          "protected_call": false,
+          "selector": {
+            "expression": "defines . events . on_ai_command_completed",
             "runtime_value": "not evaluated"
           }
         }
@@ -71949,259 +71980,273 @@
         },
         {
           "kind": "declaration",
-          "line": 2208,
+          "line": 2210,
+          "local": true,
+          "name": "native_wander_recovery",
+          "parameters": "pair , req"
+        },
+        {
+          "kind": "anonymous",
+          "line": 2213,
+          "local": false,
+          "name": "<anonymous>",
+          "parameters": ""
+        },
+        {
+          "kind": "declaration",
+          "line": 2230,
           "local": true,
           "name": "apply_request",
           "parameters": "pair , req"
         },
         {
           "kind": "anonymous",
-          "line": 2286,
+          "line": 2308,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 2344,
+          "line": 2369,
           "local": false,
           "name": "M.service",
           "parameters": "event , budget"
         },
         {
           "kind": "declaration",
-          "line": 2390,
+          "line": 2415,
           "local": true,
           "name": "on_native_train",
           "parameters": "priest"
         },
         {
           "kind": "anonymous",
-          "line": 2392,
+          "line": 2417,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 2396,
+          "line": 2421,
           "local": false,
           "name": "M.sample",
           "parameters": "event , budget"
         },
         {
           "kind": "declaration",
-          "line": 2493,
+          "line": 2518,
           "local": true,
           "name": "destination_from_entity_or_position",
           "parameters": "target"
         },
         {
           "kind": "declaration",
-          "line": 2502,
+          "line": 2527,
           "local": true,
           "name": "route_command_impl",
           "parameters": "priest , command , owner , opts"
         },
         {
           "kind": "anonymous",
-          "line": 2549,
+          "line": 2574,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 2553,
+          "line": 2578,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 2557,
+          "line": 2582,
           "local": false,
           "name": "M.route_command",
           "parameters": "priest , command , owner , opts"
         },
         {
           "kind": "declaration",
-          "line": 2565,
+          "line": 2590,
           "local": false,
           "name": "M.patch_globals",
           "parameters": ""
         },
         {
           "kind": "assigned-function",
-          "line": 2567,
+          "line": 2592,
           "local": false,
           "name": "_G.tech_priests_request_movement_0418",
           "parameters": "pair , destination , reason , opts"
         },
         {
           "kind": "assigned-function",
-          "line": 2570,
+          "line": 2595,
           "local": false,
           "name": "_G.tech_priests_stop_movement_0418",
           "parameters": "pair , reason"
         },
         {
           "kind": "assigned-function",
-          "line": 2573,
+          "line": 2598,
           "local": false,
           "name": "_G.tech_priests_movement_status_0418",
           "parameters": "pair , owner"
         },
         {
           "kind": "assigned-function",
-          "line": 2576,
+          "line": 2601,
           "local": false,
           "name": "_G.tech_priests_route_ground_command_0429",
           "parameters": "priest , command , owner , opts"
         },
         {
           "kind": "assigned-function",
-          "line": 2583,
+          "line": 2608,
           "local": false,
           "name": "_G.issue_priest_command",
           "parameters": "priest , command"
         },
         {
           "kind": "assigned-function",
-          "line": 2614,
+          "line": 2639,
           "local": false,
           "name": "_G.move_priest_to",
           "parameters": "priest , target"
         },
         {
           "kind": "assigned-function",
-          "line": 2631,
+          "line": 2656,
           "local": false,
           "name": "_G.return_to_station",
           "parameters": "subject , maybe_station"
         },
         {
           "kind": "declaration",
-          "line": 2651,
+          "line": 2676,
           "local": true,
           "name": "combat_opts_after_proxy",
           "parameters": "pair , priority"
         },
         {
           "kind": "assigned-function",
-          "line": 2665,
+          "line": 2690,
           "local": false,
           "name": "_G.tech_priests_0292_prime_proxy_attack",
           "parameters": "pair , target , reason"
         },
         {
           "kind": "assigned-function",
-          "line": 2680,
+          "line": 2705,
           "local": false,
           "name": "_G.tech_priests_0293_prime_proxy_attack",
           "parameters": "pair , target , reason"
         },
         {
           "kind": "declaration",
-          "line": 2696,
+          "line": 2721,
           "local": false,
           "name": "M.commands",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 2698,
+          "line": 2723,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 2699,
+          "line": 2724,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 2700,
+          "line": 2725,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
-        },
-        {
-          "kind": "anonymous",
-          "line": 2701,
-          "local": false,
-          "name": "<anonymous>",
-          "parameters": ""
-        },
-        {
-          "kind": "anonymous",
-          "line": 2703,
-          "local": false,
-          "name": "<anonymous>",
-          "parameters": "event"
         },
         {
           "kind": "anonymous",
           "line": 2726,
           "local": false,
           "name": "<anonymous>",
+          "parameters": ""
+        },
+        {
+          "kind": "anonymous",
+          "line": 2728,
+          "local": false,
+          "name": "<anonymous>",
+          "parameters": "event"
+        },
+        {
+          "kind": "anonymous",
+          "line": 2751,
+          "local": false,
+          "name": "<anonymous>",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 2754,
+          "line": 2779,
           "local": false,
           "name": "M.report_lines",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 2786,
+          "line": 2811,
           "local": false,
           "name": "M.cleanup_retired_pair_state",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 2807,
+          "line": 2832,
           "local": false,
           "name": "M.install",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 2813,
+          "line": 2838,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "assigned-function",
-          "line": 2819,
+          "line": 2844,
           "local": false,
           "name": "fn",
           "parameters": "event , budget"
         },
         {
           "kind": "assigned-function",
-          "line": 2820,
+          "line": 2845,
           "local": false,
           "name": "fn",
           "parameters": "event , budget"
         },
         {
           "kind": "assigned-function",
-          "line": 2821,
+          "line": 2846,
           "local": false,
           "name": "fn",
           "parameters": "event , budget"
         },
         {
           "kind": "anonymous",
-          "line": 2825,
+          "line": 2850,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
@@ -72210,7 +72255,7 @@
       "install_calls": [
         {
           "callee": "TraversableCrossings1507.install",
-          "line": 2815,
+          "line": 2840,
           "literal_alias_candidates": [
             "scripts.core.traversable_crossings_1507"
           ],
@@ -72218,7 +72263,7 @@
           "resolution": "lexical-alias-only"
         }
       ],
-      "lines": 2835,
+      "lines": 2864,
       "module": "scripts.core.movement_controller",
       "module_string_references": [
         {
@@ -72277,12 +72322,12 @@
           "target": "scripts.core.void_movement_authority_0630"
         },
         {
-          "line": 2813,
+          "line": 2838,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_tick_broker"
         },
         {
-          "line": 2825,
+          "line": 2850,
           "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
           "target": "scripts.core.runtime_event_registry"
         }
@@ -72291,7 +72336,7 @@
       "path": "scripts/core/movement_controller.lua",
       "reachability": "potential-literal-require-path",
       "scans": [],
-      "sha256": "23efd6a2796852034ea214de1ee5c03490a49e971a05b46f64036802116730b4",
+      "sha256": "9ec44618d263a7e1e8612e289b9e6f396b90cd96d294677dc6baac10197d8ae7",
       "state_writers": [
         {
           "kind": "state-assignment",
@@ -72604,254 +72649,259 @@
         },
         {
           "kind": "state-assignment",
-          "line": 2213,
+          "line": 2224,
+          "target": "pair.movement_controller_state_0418"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 2235,
           "target": "pair.movement_controller_clamp_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2218,
+          "line": 2240,
           "target": "pair.movement_controller_clamp_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2230,
+          "line": 2252,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2273,
+          "line": 2295,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2278,
+          "line": 2300,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2288,
+          "line": 2310,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2292,
+          "line": 2314,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2298,
+          "line": 2320,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2319,
+          "line": 2344,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2334,
+          "line": 2359,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2335,
+          "line": 2360,
           "target": "pair.movement_controller_last_command_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2353,
+          "line": 2378,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2365,
+          "line": 2390,
           "target": "pair.movement_request_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2405,
+          "line": 2430,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2437,
+          "line": 2462,
           "target": "pair.last_ground_snap_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2439,
+          "line": 2464,
           "target": "pair.movement_stabilize_until_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2454,
+          "line": 2479,
           "target": "pair.movement_controller_state_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2455,
+          "line": 2480,
           "target": "pair.movement_controller_clamp_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2463,
+          "line": 2488,
           "target": "pair.speed_snap_log_count_1510"
         },
         {
           "kind": "state-assignment",
-          "line": 2470,
+          "line": 2495,
           "target": "pair.next_speed_snap_log_tick_1510"
         },
         {
           "kind": "state-assignment",
-          "line": 2471,
+          "line": 2496,
           "target": "pair.speed_snap_log_count_1510"
         },
         {
           "kind": "state-assignment",
-          "line": 2511,
+          "line": 2536,
           "target": "pair"
         },
         {
           "callee": "commandable.set_command",
           "kind": "mutation-call-candidate",
-          "line": 2551,
+          "line": 2576,
           "protected_call": false
         },
         {
           "callee": "priest.set_command",
           "kind": "mutation-call-candidate",
-          "line": 2553,
+          "line": 2578,
           "protected_call": false
         },
         {
           "kind": "state-assignment",
-          "line": 2566,
+          "line": 2591,
           "target": "_G.TECH_PRIESTS_MOVEMENT_CONTROLLER_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2567,
+          "line": 2592,
           "target": "_G.tech_priests_request_movement_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2570,
+          "line": 2595,
           "target": "_G.tech_priests_stop_movement_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2573,
+          "line": 2598,
           "target": "_G.tech_priests_movement_status_0418"
         },
         {
           "kind": "state-assignment",
-          "line": 2576,
+          "line": 2601,
           "target": "_G.tech_priests_route_ground_command_0429"
         },
         {
           "kind": "state-assignment",
-          "line": 2579,
+          "line": 2604,
           "target": "_G.TECH_PRIESTS_COMBAT_MOVEMENT_LEFTOVER_PASS_0429"
         },
         {
           "kind": "state-assignment",
-          "line": 2582,
+          "line": 2607,
           "target": "_G.TECH_PRIESTS_0418_PREVIOUS_ISSUE_PRIEST_COMMAND"
         },
         {
           "kind": "state-assignment",
-          "line": 2583,
+          "line": 2608,
           "target": "_G.issue_priest_command"
         },
         {
           "kind": "state-assignment",
-          "line": 2584,
+          "line": 2609,
           "target": "pair"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 2589,
-          "target": "pair"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 2599,
-          "target": "pair"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 2613,
-          "target": "_G.TECH_PRIESTS_0418_PREVIOUS_MOVE_PRIEST_TO"
         },
         {
           "kind": "state-assignment",
           "line": 2614,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 2624,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 2638,
+          "target": "_G.TECH_PRIESTS_0418_PREVIOUS_MOVE_PRIEST_TO"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 2639,
           "target": "_G.move_priest_to"
         },
         {
           "kind": "state-assignment",
-          "line": 2615,
+          "line": 2640,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2630,
+          "line": 2655,
           "target": "_G.TECH_PRIESTS_0418_PREVIOUS_RETURN_TO_STATION"
         },
         {
           "kind": "state-assignment",
-          "line": 2631,
+          "line": 2656,
           "target": "_G.return_to_station"
         },
         {
           "kind": "state-assignment",
-          "line": 2634,
+          "line": 2659,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2637,
+          "line": 2662,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2664,
+          "line": 2689,
           "target": "_G.TECH_PRIESTS_0419_PREVIOUS_PRIME_PROXY_0292"
         },
         {
           "kind": "state-assignment",
-          "line": 2665,
+          "line": 2690,
           "target": "_G.tech_priests_0292_prime_proxy_attack"
         },
         {
           "kind": "state-assignment",
-          "line": 2679,
+          "line": 2704,
           "target": "_G.TECH_PRIESTS_0419_PREVIOUS_PRIME_PROXY_0293"
         },
         {
           "kind": "state-assignment",
-          "line": 2680,
+          "line": 2705,
           "target": "_G.tech_priests_0293_prime_proxy_attack"
         },
         {
           "kind": "state-assignment",
-          "line": 2729,
+          "line": 2754,
           "target": "pair"
         },
         {
           "kind": "state-assignment",
-          "line": 2791,
+          "line": 2816,
           "target": "pair.ground_route_lease_0633"
         },
         {
           "kind": "state-assignment",
-          "line": 2792,
+          "line": 2817,
           "target": "pair.ground_route_status_0633"
         },
         {
           "kind": "state-assignment",
-          "line": 2793,
+          "line": 2818,
           "target": "pair.movement_rejected_0566"
         }
       ],
@@ -72973,47 +73023,47 @@
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2567,
+          "line": 2592,
           "target": "_G.tech_priests_request_movement_0418"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2570,
+          "line": 2595,
           "target": "_G.tech_priests_stop_movement_0418"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2573,
+          "line": 2598,
           "target": "_G.tech_priests_movement_status_0418"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2576,
+          "line": 2601,
           "target": "_G.tech_priests_route_ground_command_0429"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2583,
+          "line": 2608,
           "target": "_G.issue_priest_command"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2614,
+          "line": 2639,
           "target": "_G.move_priest_to"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2631,
+          "line": 2656,
           "target": "_G.return_to_station"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2665,
+          "line": 2690,
           "target": "_G.tech_priests_0292_prime_proxy_attack"
         },
         {
           "kind": "function-replacement-candidate; original/wrapper semantics not inferred",
-          "line": 2680,
+          "line": 2705,
           "target": "_G.tech_priests_0293_prime_proxy_attack"
         }
       ]
@@ -73300,93 +73350,105 @@
           "kind": "declaration",
           "line": 187,
           "local": false,
+          "name": "M.completed",
+          "parameters": "event"
+        },
+        {
+          "kind": "declaration",
+          "line": 195,
+          "local": false,
           "name": "M.note",
           "parameters": "pair , kind , detail"
         },
         {
           "kind": "declaration",
-          "line": 191,
+          "line": 199,
           "local": true,
           "name": "same_pos",
           "parameters": "a , b"
         },
         {
           "kind": "declaration",
-          "line": 195,
+          "line": 203,
           "local": true,
           "name": "same_command",
           "parameters": "a , b"
         },
         {
           "kind": "declaration",
-          "line": 199,
+          "line": 207,
           "local": true,
           "name": "distance",
           "parameters": "a , b"
         },
         {
           "kind": "declaration",
-          "line": 203,
+          "line": 211,
           "local": true,
           "name": "incident",
           "parameters": "t , w , key , row"
         },
         {
           "kind": "declaration",
-          "line": 216,
+          "line": 224,
           "local": true,
           "name": "sample_one",
           "parameters": "t , w"
         },
         {
           "kind": "declaration",
-          "line": 283,
+          "line": 298,
           "local": false,
           "name": "M.tick",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 293,
+          "line": 308,
           "local": false,
           "name": "M.summary",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 307,
+          "line": 324,
           "local": true,
           "name": "at",
           "parameters": "r , i , cap"
         },
         {
           "kind": "declaration",
-          "line": 311,
+          "line": 328,
           "local": false,
           "name": "M.begin_export",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 336,
+          "line": 353,
           "local": false,
           "name": "M.export_step",
           "parameters": "t"
         }
       ],
       "install_calls": [],
-      "lines": 357,
+      "lines": 374,
       "module": "scripts.core.movement_intent_trace_1512",
       "module_string_references": [],
       "module_tables": [],
       "path": "scripts/core/movement_intent_trace_1512.lua",
       "reachability": "potential-literal-require-path",
       "scans": [],
-      "sha256": "e242e00f836d63c9d0658ad343ddcbc84433eea57a7f40b01d6b6ce5a7412a42",
+      "sha256": "9aff25009e136733eb162be4fa940332eb4fe415fc32fb36af91c8fe8b9e2a22",
       "state_writers": [
         {
           "kind": "state-assignment",
-          "line": 218,
+          "line": 190,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 226,
           "target": "pair"
         }
       ],
@@ -73404,8 +73466,12 @@
           "line": 125
         },
         {
+          "expression": "storage.tech_priests.pairs_by_station[w . station]",
+          "line": 190
+        },
+        {
           "expression": "storage.tech_priests",
-          "line": 217
+          "line": 225
         }
       ],
       "unresolved_loads": [],
@@ -73418,7 +73484,7 @@
         },
         {
           "kind": "saved-function-or-value-candidate",
-          "line": 260,
+          "line": 268,
           "target": "prior_goal",
           "value": "old . native ."
         }
@@ -88155,6 +88221,69 @@
       "scans": [],
       "sha256": "7996207fad76b5f8d340e9391cb5abfc669884a6d63a27a54e834e566d3c465c",
       "state_writers": [],
+      "storage_roots": [],
+      "unresolved_loads": [],
+      "wrapper_candidates": []
+    },
+    {
+      "broker_services": [],
+      "commands": [],
+      "dependencies": [],
+      "event_routes": [],
+      "functions": [
+        {
+          "kind": "declaration",
+          "line": 3,
+          "local": true,
+          "name": "valid",
+          "parameters": "e"
+        },
+        {
+          "kind": "declaration",
+          "line": 4,
+          "local": false,
+          "name": "M.apply",
+          "parameters": "pair , profile"
+        },
+        {
+          "kind": "declaration",
+          "line": 21,
+          "local": false,
+          "name": "M.service",
+          "parameters": "root , roster , profile_reader , budget"
+        }
+      ],
+      "install_calls": [],
+      "lines": 49,
+      "module": "scripts.core.research_mobility_1513",
+      "module_string_references": [],
+      "module_tables": [],
+      "path": "scripts/core/research_mobility_1513.lua",
+      "reachability": "potential-literal-require-path",
+      "scans": [],
+      "sha256": "3977ef33a7ca08f5f8c91ce9ecb06e60376061ad73142e1bacf264ae9cb4fe8c",
+      "state_writers": [
+        {
+          "kind": "state-assignment",
+          "line": 18,
+          "target": "pair.research_mobility_1513"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 28,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 29,
+          "target": "pair"
+        },
+        {
+          "kind": "state-assignment",
+          "line": 37,
+          "target": "pair.research_bonuses_0313"
+        }
+      ],
       "storage_roots": [],
       "unresolved_loads": [],
       "wrapper_candidates": []
@@ -149234,7 +149363,17 @@
     {
       "broker_services": [],
       "commands": [],
-      "dependencies": [],
+      "dependencies": [
+        {
+          "callee": "require",
+          "execution": "conditional-or-unconditional; not evaluated",
+          "kind": "literal-require",
+          "line": 979,
+          "protected_call": false,
+          "target": "scripts.core.research_mobility_1513",
+          "target_scope": "inventoried-runtime-module"
+        }
+      ],
       "event_routes": [
         {
           "action": "register-or-forward",
@@ -149260,10 +149399,23 @@
           "action": "register-or-forward",
           "callee": "TechPriestsRuntimeEventRegistry.on_nth_tick",
           "event": "on_nth_tick",
-          "handler": "function ( ) tech_priests_0313_refresh_research_bonuses ( \"movement-service\" ) if not ( storage and storage . tech_priests and storage . tech_priests . pairs_by_station ) then return end local processed = 0 for _ , pair in pairs ( storage . …",
+          "handler": "function ( ) tech_priests_0313_refresh_research_bonuses ( \"movement-service\" ) local root = storage and storage . tech_priests if root and root . pairs_by_station then ResearchMobility1513 . service ( root , root . pairs_by_station , tech_p …",
           "kind": "registry-or-helper",
-          "line": 993,
-          "options": {},
+          "line": 987,
+          "options": {
+            "category": {
+              "expression": "\"movement\"",
+              "literal": "movement"
+            },
+            "owner": {
+              "expression": "\"research-mobility-0313\"",
+              "literal": "research-mobility-0313"
+            },
+            "route": {
+              "expression": "\"absolute-profile-1513\"",
+              "literal": "absolute-profile-1513"
+            }
+          },
           "protected_call": false,
           "selector": {
             "expression": "37",
@@ -149276,7 +149428,7 @@
           "event": "on_init",
           "handler": "function ( ) tech_priests_0313_refresh_research_bonuses ( \"init\" ) end",
           "kind": "registry-or-helper",
-          "line": 1004,
+          "line": 995,
           "options": {},
           "protected_call": false,
           "selector": {}
@@ -149287,7 +149439,7 @@
           "event": "on_configuration_changed",
           "handler": "function ( ) tech_priests_0313_refresh_research_bonuses ( \"configuration-changed\" ) end",
           "kind": "registry-or-helper",
-          "line": 1005,
+          "line": 996,
           "options": {},
           "protected_call": false,
           "selector": {}
@@ -149298,7 +149450,7 @@
           "event": "on_event",
           "handler": "function ( event ) tech_priests_0313_refresh_research_bonuses ( \"research-finished:\" .. tostring ( event and event . research and event . research . name or \"unknown\" ) ) end",
           "kind": "registry-or-helper",
-          "line": 1008,
+          "line": 999,
           "options": {},
           "protected_call": false,
           "selector": {
@@ -149312,7 +149464,7 @@
           "event": "on_event",
           "handler": "function ( event ) tech_priests_0313_refresh_research_bonuses ( \"technology-effects-reset\" ) end",
           "kind": "registry-or-helper",
-          "line": 1012,
+          "line": 1003,
           "options": {},
           "protected_call": false,
           "selector": {
@@ -149975,100 +150127,99 @@
         },
         {
           "kind": "declaration",
-          "line": 981,
+          "line": 980,
           "local": false,
           "name": "tech_priests_0313_apply_pair_research_bonuses",
           "parameters": "pair"
         },
         {
           "kind": "anonymous",
-          "line": 986,
+          "line": 987,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 993,
+          "line": 995,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 1004,
+          "line": 996,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 1005,
-          "local": false,
-          "name": "<anonymous>",
-          "parameters": ""
-        },
-        {
-          "kind": "anonymous",
-          "line": 1008,
+          "line": 999,
           "local": false,
           "name": "<anonymous>",
           "parameters": "event"
         },
         {
           "kind": "anonymous",
-          "line": 1012,
+          "line": 1003,
           "local": false,
           "name": "<anonymous>",
           "parameters": "event"
         },
         {
           "kind": "declaration",
-          "line": 1042,
+          "line": 1033,
           "local": false,
           "name": "tech_priests_0315_log",
           "parameters": "msg"
         },
         {
           "kind": "anonymous",
-          "line": 1044,
+          "line": 1035,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 1056,
+          "line": 1047,
           "local": false,
           "name": "tech_priests_0315_destroy_render",
           "parameters": "obj"
         },
         {
           "kind": "anonymous",
-          "line": 1058,
+          "line": 1049,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "anonymous",
-          "line": 1061,
+          "line": 1052,
           "local": false,
           "name": "<anonymous>",
           "parameters": ""
         },
         {
           "kind": "declaration",
-          "line": 1066,
+          "line": 1057,
           "local": false,
           "name": "tech_priests_0315_soft_color",
           "parameters": "c , a"
         }
       ],
       "install_calls": [],
-      "lines": 1086,
+      "lines": 1077,
       "module": "scripts.generated.control_legacy_part_021",
-      "module_string_references": [],
+      "module_string_references": [
+        {
+          "line": 979,
+          "resolution": "reference-only; may be retired, diagnostic or a dynamic dispatch target",
+          "target": "scripts.core.research_mobility_1513"
+        }
+      ],
       "module_tables": [],
       "path": "scripts/generated/control_legacy_part_021.lua",
       "reachability": "potential-literal-require-path",
@@ -150094,7 +150245,7 @@
           "static_risk_hint": "bounded-or-filtered"
         }
       ],
-      "sha256": "ead587e1f6ec176e051ff6f70780e3f589b8ffd49e016ab271e3a89784ec7f9d",
+      "sha256": "ed4f7efbaf6361d6e20860ee66435ad5d81e0613e128b831298121388d0da15b",
       "state_writers": [
         {
           "callee": "destroy",
@@ -150407,18 +150558,13 @@
         },
         {
           "kind": "state-assignment",
-          "line": 984,
+          "line": 983,
           "target": "pair.research_bonuses_0313"
-        },
-        {
-          "kind": "state-assignment",
-          "line": 988,
-          "target": "pair.priest.speed"
         },
         {
           "callee": "obj.destroy",
           "kind": "mutation-call-candidate",
-          "line": 1061,
+          "line": 1052,
           "protected_call": false
         }
       ],
@@ -150485,15 +150631,7 @@
         },
         {
           "expression": "storage.tech_priests",
-          "line": 995
-        },
-        {
-          "expression": "storage.tech_priests.pairs_by_station",
-          "line": 995
-        },
-        {
-          "expression": "storage.tech_priests.pairs_by_station",
-          "line": 997
+          "line": 989
         }
       ],
       "unresolved_loads": [],
@@ -156790,7 +156928,7 @@
     }
   ],
   "schema": "tech-priests-behavior-source-inventory-v1",
-  "source_digest": "b7088b32d2700583e77c8e83994abc57267df3edcc5c1f86c8f1525074e1566b",
+  "source_digest": "3b072a9027837265f35b560386f1203eba1c8d0650b51773b8b0637ab43c7122",
   "source_scope": [
     "control.lua",
     "scripts/**/*.lua",
