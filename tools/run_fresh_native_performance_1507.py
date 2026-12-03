@@ -110,13 +110,26 @@ do
     assert(inv and inv.valid,"fresh fixture inventory missing: "..entity.name)
     assert(inv.insert{name=name,count=count}==count,"fresh fixture stock refused: "..name)
   end
-  local function south_inserter(surface,x,y,force)
-    local entity=make(surface,"fast-inserter",x,y,force,true)
-    local native_y=entity.position.y
-    if entity.pickup_position.y>native_y then entity.direction=defines.direction.south end
-    if entity.pickup_position.y>native_y then entity.direction=defines.direction.north end
-    assert(math.abs(entity.pickup_position.y-(native_y-1))<0.1
-      and math.abs(entity.drop_position.y-(native_y+1))<0.1,"native inserter orientation mismatch")
+  local function contains(box,pos)
+    return pos.x>=box.left_top.x and pos.x<box.right_bottom.x
+      and pos.y>=box.left_top.y and pos.y<box.right_bottom.y
+  end
+  local function south_inserter(surface,x,y,force,source,destination)
+    local entity=surface.create_entity{name="fast-inserter",position={x=x,y=y},
+      force=force,raise_built=true,direction=defines.direction.north}
+    assert(entity and entity.valid,"fresh fixture cannot create fast-inserter")
+    local function aligned()
+      return contains(source.bounding_box,entity.pickup_position)
+        and contains(destination.bounding_box,entity.drop_position)
+    end
+    if not aligned() then entity.direction=defines.direction.south end
+    if not aligned() then
+      error("native inserter routing mismatch: "..helpers.table_to_json{
+        position=entity.position,direction=entity.direction,
+        pickup=entity.pickup_position,drop=entity.drop_position,
+        source=source.name,source_bounds=source.bounding_box,
+        destination=destination.name,destination_bounds=destination.bounding_box})
+    end
     return entity
   end
   local function setup()
@@ -159,9 +172,9 @@ do
         insert(machine,defines.inventory.crafter_input,"iron-plate",100)
         local input=make(surface,"steel-chest",x+offset,y+5,force,true)
         insert(input,defines.inventory.chest,"iron-plate",4000)
-        south_inserter(surface,x+offset,y+6,force)
-        south_inserter(surface,x+offset,y+10,force)
-        make(surface,"steel-chest",x+offset,y+11,force,true)
+        local output=make(surface,"steel-chest",x+offset,y+11,force,true)
+        south_inserter(surface,x+offset,y+6,force,input,machine)
+        south_inserter(surface,x+offset,y+10,force,machine,output)
         cell.machines[#cell.machines+1]=machine
       end
       local source=make(surface,"steel-chest",x-8,y-8,force,true)
@@ -237,8 +250,13 @@ do
     if last_tick and event.tick~=last_tick+1 then sequence_ok=false end
     last_tick=event.tick
     if not start_tick then
+      local ok,why=pcall(function() setup(); snapshot(0,"start") end)
+      if not ok then
+        finished=true
+        emit{phase="fixture-error",reason=tostring(why),tick=event.tick}
+        return
+      end
       start_tick=event.tick; total_wall=helpers.create_profiler(false)
-      setup(); snapshot(0,"start")
     end
     local elapsed=event.tick-start_tick
     local cell=cells[elapsed%COUNT+1]
@@ -487,6 +505,9 @@ def validate_native(log: str, desktop: dict, count: int, ticks: int, wall: dict)
     expected = list(range(0, ticks + 1, 600))
     if [item.get("elapsed_ticks") for item in samples] != expected:
         failures.append("incomplete or duplicate native observation window")
+    for item in records:
+        if item.get("phase") == "fixture-error":
+            failures.append(f"native fixture setup failed at tick {item.get('tick')}: {item.get('reason')}")
     fixtures = [item for item in records if item.get("phase") == "fixture"]
     if len(fixtures) != 1 or fixtures[0].get("count") != count or fixtures[0].get("original_priests") is not True:
         failures.append("fresh original-priest fixture declaration missing")
