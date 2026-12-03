@@ -94,6 +94,7 @@ do
   local repair=require("scripts.core.repair_executor_0516")
   local COUNT,TICKS,WARMUP=__COUNT__,__TICKS__,600
   local cells,start_tick,last_tick,wall,total_wall,wall_start,finished
+  local startup_tick,exited_cutscenes=nil,{}
   local markers={}
   local sequence_ok=true
   local function emit(value)
@@ -132,7 +133,7 @@ do
     end
     return entity
   end
-  local function setup()
+  local function setup(player)
     assert(game.speed==1,"fresh fixture requires normal game speed")
     assert(next(storage.tech_priests.pairs_by_station or {})==nil,
       "fresh fixture refuses a save with existing priests")
@@ -195,9 +196,22 @@ do
       cell.last_position={x=pair.priest.position.x,y=pair.priest.position.y}
       cells[index]=cell
     end
-    assert(#game.connected_players>0,"fresh fixture requires a native connected player")
-    for _,player in pairs(game.players) do
-      assert(player.teleport({0,0},surface),"fresh fixture camera relocation failed")
+    do
+      -- Both even-sized grids have an unpainted seam at the center.
+      local pad={}
+      for x=-4,3 do for y=-4,3 do
+        pad[#pad+1]={name="grass-1",position={x,y}}
+      end end
+      surface.set_tiles(pad,true)
+      local character_name=player.character and player.character.name or "character"
+      local destination=surface.find_non_colliding_position(character_name,{0.5,0.5},2,0.5,true)
+      emit{phase="camera-target",controller=player.controller_type,
+        from_surface=player.surface.name,to_surface=surface.name,
+        tile=surface.get_tile(destination or {0.5,0.5}).name,
+        destination=destination,character=character_name,tick=game.tick}
+      assert(destination,"fresh fixture has no collision-free camera destination")
+      assert(player.teleport(destination,surface),"fresh fixture camera relocation failed at checked destination")
+      assert(player.surface==surface,"fresh fixture player did not enter the fixture surface")
       player.zoom=COUNT==4 and 0.45 or 0.085
       local frame=player.gui.screen.add{type="frame",name="tp_native_phase_1507",direction="vertical"}
       frame.location={x=16,y=72}
@@ -247,17 +261,39 @@ do
   end
   registry.on_event(defines.events.on_tick,function(event)
     if finished then return end
-    if last_tick and event.tick~=last_tick+1 then sequence_ok=false end
-    last_tick=event.tick
     if not start_tick then
-      local ok,why=pcall(function() setup(); snapshot(0,"start") end)
+      startup_tick=startup_tick or event.tick
+      local ready=false
+      local ok,why=pcall(function()
+        local players=game.connected_players
+        if #players==0 then
+          assert(event.tick-startup_tick<600,"no connected player before native fixture startup cutoff")
+          return
+        end
+        assert(#players==1,"fresh fixture requires exactly one native connected player")
+        local player=players[1]
+        if player.controller_type==defines.controllers.cutscene then
+          if not exited_cutscenes[player.index] then
+            exited_cutscenes[player.index]=true
+            emit{phase="startup-cutscene-exit",controller=player.controller_type,
+              surface=player.surface.name,tick=event.tick}
+            player.exit_cutscene()
+          end
+          assert(event.tick-startup_tick<600,"startup cutscene still owns the camera at cutoff")
+          return
+        end
+        setup(player); snapshot(0,"start"); ready=true
+      end)
       if not ok then
         finished=true
         emit{phase="fixture-error",reason=tostring(why),tick=event.tick}
         return
       end
+      if not ready then return end
       start_tick=event.tick; total_wall=helpers.create_profiler(false)
     end
+    if last_tick and event.tick~=last_tick+1 then sequence_ok=false end
+    last_tick=event.tick
     local elapsed=event.tick-start_tick
     local cell=cells[elapsed%COUNT+1]
     assert(cell.station.valid and cell.priest.valid,"fixture original entity invalid")
